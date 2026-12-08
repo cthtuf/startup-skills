@@ -3,12 +3,13 @@
 Skills for building a startup where people work together with AI agents (Claude Code / Codex) on top of a Notion
 workspace: from the first product idea to development, release, operations and support.
 
-This repository is the **marketplace** and the **base plugin**. Install it once, then install only the plugins of
-your role — every agent loads only the skills it needs, and every person gets access only to their area.
+This repository is the **marketplace** and the **base plugin**. Install the base plugin once; its `setup-workstation`
+installs only the plugins of your roles — every agent loads only the skills it needs, and every person gets access
+only to their area.
 
 | Plugin | For whom | Skills | Access |
 |---|---|---|---|
-| `startup` (here) | everyone | `handle-meeting-notes` — a meeting into decisions, tasks, questions and signals in Notion | public |
+| `startup` (here) | everyone | `setup-workstation` — the plugins of your roles, access, docs and connectors for one product; `handle-meeting-notes` — a meeting into decisions, tasks, questions and signals in Notion | public |
 | [`startup-product`](https://github.com/cthtuf/startup-product) | founder, product owner | `product-start`, `product-competitors`, `product-team-plan`, `product-resources-plan`, `product-new-idea`, `product-answer-questions`, `product-custdev`, `product-review` | public |
 | `startup-product-ops` | PM, support, marketing | exploratory testing, product monitor, support triage and monitor, marketing monitor | full version |
 | `startup-dev` | engineers, QA | plan → code → review gates → deploy → E2E, bugfix pipeline, hotfix | full version |
@@ -21,15 +22,32 @@ For access to the full version and the full Notion template — contact the auth
 
 ## Install
 
-```
-/plugin marketplace add cthtuf/startup-skills
-/plugin install startup@startup-skills
-/plugin install startup-product@startup-skills     # founder / product owner
-```
+One product = one folder (e.g. `<workspace>/<Product>`); run everything in it. Below `<owner>/<market>` is the
+marketplace repo (`cthtuf/startup-skills`, or your company's fork of it), `<market>` — the `name` in its
+`.claude-plugin/marketplace.json` and `<base>` — its base plugin (`startup` here).
 
-Or automatically for everyone who opens the project: copy `templates/project-settings.json` into the project's
-`.claude/settings.json` and commit it; add the role plugins you need to `enabledPlugins`.
-Codex: `codex plugin marketplace add cthtuf/startup-skills`, then `/plugins`.
+**Claude Code**
+
+1. Add the marketplace to the project: `claude plugin marketplace add <owner>/<market> --scope project`
+2. Install the base plugin: `claude plugin install <base>@<market> --scope project`
+3. Open a Claude Code session in the folder and type `/<base>:setup-workstation` (add the path to your access file
+   if the owner gave you one). It asks your roles, installs the role plugins at the project level
+   (`roles.md` § Plugins), and sets up the rest step by step.
+4. Open a new session (or `/reload-plugins`) to load the new plugins. Run `setup-workstation` again any time — it
+   continues where it stopped.
+
+**Codex** (`plugins/startup/hosts.md`: plugins are installed in the Codex UI, per user)
+
+1. Add the marketplace: `codex plugin marketplace add <owner>/<market>`
+2. In Codex, `/plugins` → install `<base>`.
+3. Open a chat in the product's folder and type `$<base>:setup-workstation`. It names the plugins of your roles;
+   install them in `/plugins` the same way, say "done", and it goes on with the rest.
+4. Start a new chat to load them; a re-run of `setup-workstation` continues where it stopped.
+
+The private plugins (`startup-product-ops`, `startup-dev`, `startup-ops`) install only with access to their
+repositories; without it `setup-workstation` names what to ask for and installs the rest.
+For a team, commit the project's `.claude/settings.json` (from `templates/project-settings.json`): everyone who opens
+the folder gets the marketplace and the plugins it enables.
 
 Then connect Notion (`claude mcp add --scope local --transport http notion https://mcp.notion.com/mcp`, `/mcp` →
 authenticate), duplicate the «Startup with AI Dev» Notion template into your workspace and fill
@@ -39,7 +57,8 @@ authenticate), duplicate the «Startup with AI Dev» Notion template into your w
 
 ```
 .claude-plugin/marketplace.json   the catalog of all five plugins
-plugins/startup/                  the base plugin: skills/, handoff.md, hosts.md
+plugins/startup/                  the base plugin: skills/, roles.md, handoff.md, hosts.md, scripts/ (no bin/:
+                                  claude.ai and Cowork refuse plugins that have one)
 templates/                        notion-itsm.md.template, project-settings.json
 ```
 

@@ -34,7 +34,9 @@ Common to every fork (do it in each one):
    database, `{{notion_teamspace_url}}`, `{{page_url}}` of the reference pages, `{{content_language}}` (`ru` for a
    Russian-speaking team). One filled file is the same in every fork — copy it, don't fill it five times.
 5. `.claude-plugin/plugin.json` → `name` is the command prefix (`/startup-product:product-start`). Renaming it
-   (`acme-product`) is allowed; then rename the entry in your `marketplace.json` too.
+   (`acme-product`) is allowed; then rename the entry in your `marketplace.json` too. Keep the suffix (`-product`,
+   `-product-ops`, `-dev`, `-ops`): the base plugin's `setup-workstation` picks the plugins of a role by it
+   (`roles.md` § Plugins in `startup-skills`).
 6. `LICENSE` stays as is; keep the author attribution in the README (see § License).
 7. Check: `grep -rn "{{" notion-itsm.md extensions.md .claude-plugin` is empty.
 
