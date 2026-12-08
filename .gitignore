@@ -1,0 +1,41 @@
+# --- Secrets (NEVER go into the bundle) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+
+# --- Local Claude Code settings (personal, everyone has their own) ---
+.claude/settings.local.json
+.claude/*.local.json
+
+# --- Repos cloned on demand (bin/clone.sh) ---
+# By default they are cloned into a sibling folder (the workspace folder), but if someone
+# points the workspace inside the bundle — don't drag other repos into history.
+/workspace/
+/checkouts/
+
+# --- Node (in case tooling appears; the bundle is zero-dep for now) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Logs and temporary files ---
+*.log
+logs/
+*.tmp
+*.bak
+
+# --- Working inputs (drafts/received specs, e.g. design-brief) — not in the bundle ---
+tmp/
+
+# --- OS and editor junk ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

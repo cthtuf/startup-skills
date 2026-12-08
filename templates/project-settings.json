@@ -1,0 +1,12 @@
+{
+  "extraKnownMarketplaces": {
+    "startup-skills": {
+      "source": { "source": "github", "repo": "cthtuf/startup-skills" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "startup@startup-skills": true,
+    "startup-product@startup-skills": true
+  }
+}

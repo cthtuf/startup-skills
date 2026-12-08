@@ -1,0 +1,145 @@
+# Notion ITSM workspace — database map
+
+Single place for the Notion database IDs that the skills read and write. Skills MUST take IDs from here,
+never hard-code them. **Fork-owned file** (see README § «Fork model»): upstream ships only
+`templates/fork/notion-itsm.md.template`; each fork commits its own filled copy at
+`plugins/<org>/notion-itsm.md`.
+
+Skills named in «Used by» that are not part of `startup` / `startup-product` (dev-*, infra-*, security-*,
+support-*, product-test, product-monitor, marketing-monitor, access-bundle) come from the full version,
+Startup with AI Dev; without it those databases are simply filled by hand or left empty.
+
+Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
+
+| Database | Data source | Used by |
+|---|---|---|
+| Ideas | `collection://{{id}}` | dev-plan (sets the in-progress status), dev-monitor, product-review (sets Done when the last linked development task is accepted), product-answer-questions, product-custdev, product-monitor (RICE: Reach, Impact, Confidence, Estimated Effort; Priority is a formula — never written), marketing-monitor (reads the Ideas of Done Development Tasks) |
+| Development Tasks | `collection://{{id}}` | dev-*, product-review, product-test (Bug Reported; revives matches: comment «Seen again», Reopened from Deployed, Priority and `Rank Override` on the PM's word), product-answer-questions, product-monitor (metrics: `Created`→`Done at` = Lead time, `Claimed at`→`Done at` = Cycle time; set `Done at` whenever Status becomes Done) |
+| Product Questions | `collection://{{id}}` | product-answer-questions, product-custdev, dev-plan, dev-implement |
+| Product Requirements | `collection://{{id}}` | product-answer-questions, dev-plan, dev-self-review, dev-bug-research |
+| Decision Log | `collection://{{id}}` | product-answer-questions |
+| QA Test Cases | `collection://{{id}}` | dev-e2e |
+| Release Calendar | `collection://{{id}}` | dev-implement (after the last wave), dev-hotfix (after the durable deploy) write a record per release; product-review, marketing-monitor, doc-bot digest read |
+| Incidents | `collection://{{id}}` | infra-monitor, infra-incident (`MTTR (hours)` = Started at → Resolved at; keep both dates set), security-monitor (security incidents: `Type = Security`, `Vulnerabilities` ↔ Vulnerability Management; every other record `Type = Service`) |
+| Problems | `collection://{{id}}` | infra-monitor, infra-incident, dev-bug-research, dev-bugfix-verify |
+| Service Tickets (infra tasks) | `collection://{{id}}` | infra-monitor, infra-incident, infra-change, support-monitor, security-monitor (`Type` incl. Personal data request; `Assign`, `Deadline`, `Related Problem`, `Support Tickets`) |
+| Service Catalog | `collection://{{id}}` | product-new-idea (creates `In development` records; `Planning` only for records created by hand), infra-monitor, infra-incident, dev-implement, dev-hotfix (`Live users`, `Rollback`, `Agent Autonomy`) |
+| Service Alerts | `collection://{{id}}` | infra-monitor |
+| Support Tickets | `collection://{{id}}` | support-triage |
+| Feature Requests | `collection://{{id}}` | support-triage, product-custdev, product-monitor (`Requests count` rollup — full version only: it counts linked Support Tickets; absent in the demo), marketing-monitor (`Status = Completed` after confirmation, when every linked Idea is done) |
+| User Research | `collection://{{id}}` | product-custdev (one record per interview; `Date`, `Respondent`, `Source`, relations `Ideas` ↔ `Related User Research` (Ideas count them in the `Interviews` rollup), `Feature Requests`, `Product Questions`, `Client` → Clients) |
+| Clients (CRM) | `collection://{{id}}` | product-custdev (card per customer: `Deal stage`, `Channel`, `Partner`, contacts, `Next step`, `Next contact`, `Counterparty check`, `User Research` ↔ User Research `Client`). Restricted access: the only database with people's names and contacts |
+| Content Calendar | `collection://{{id}}` | marketing-monitor (draft cards `Status = Idea`; relations `Ideas`, `Development Tasks`, `Feature Requests`, `Release`; `Waiting for`) |
+| Common Customer Questions | `collection://{{id}}` | support-triage (repeated question → entry; linked to its Problem / Idea when the answer is «known issue» or «not yet»), product-monitor, product-new-idea, marketing-monitor (read: what users keep asking) |
+| Help Center | `collection://{{id}}` | support-triage (answers cite an article), marketing-monitor (a shipped feature with no article → «What is missing») |
+| Customer Support Knowledge Base | `collection://{{id}}` | support-triage, support-monitor (internal how-to for support) |
+| Competitive Analysis | `collection://{{id}}` | product-competitors (writes: `Pricing`, `Entry price / month`, `Pricing source`, the «Price benchmark» block on the database page), product-resources-plan (reads the benchmark), product-new-idea, product-custdev, marketing-monitor (read only) |
+| Knowledge Base | `collection://{{id}}` | every skill, read only: product overview, vision, the reference pages below |
+| Standard Operating Procedures | `collection://{{id}}` | read only; a skill that contradicts an SOP stops and asks — the SOP and the skill are changed together |
+| Product Tasks | `collection://{{id}}` | product-answer-questions, product-new-idea, product-custdev (create when a decision needs work first — research, numbers, interviews; `Idea`, `Product Questions`, `Assign`, `Deadline`; closed with `Result`, which goes into the Answer or the Idea), product-monitor (overdue tasks), handle-meeting-notes |
+| Campaign Management | `collection://{{id}}` | every marketing initiative, external campaigns and internal work alike (`Campaign type = Internal`): `Owner`, `Summary`, `Tasks` ↔ Marketing Tasks (`Completion` rollup), `Related Idea` ↔ Ideas `Related Campaign`, `Blocked By` / `Is Blocking`. marketing-monitor (links a card to a running campaign via Content Calendar `Campaign`; never creates campaigns), handle-meeting-notes (`Status = Planning`) |
+| Marketing Tasks | `collection://{{id}}` | handle-meeting-notes (marketing work agreed at a meeting: `Campaign`, `Assignee`, `Due`); marketing-monitor (read: open tasks of a running campaign) |
+| Asset Library | `collection://{{id}}` | marketing skills that write posts (logos, brand book, approved visuals — take files from here, never invent) |
+| Meetings | `collection://{{id}}` | handle-meeting-notes (reads page + transcript, or creates the record from an attached transcript file; sets `Processed at`); every skill may read a linked meeting as context |
+| SLI / SLO | `collection://{{id}}` | infra-monitor, infra-incident, dev-plan, dev-implement (read: what «healthy» means for a service) |
+| SLA | `collection://{{id}}` | product-* (what we promised customers), support-* (response times), infra-incident (breach = Sev up) |
+| Agent Runs | `collection://{{id}}` | every monitor-* skill, infra-incident (one record per pass / digest) |
+| Changes (Request For Changes) | `collection://{{id}}` | infra-change, infra-incident, dev-hotfix |
+| Shifts | `collection://{{id}}` | one schedule for all rotations, `Team` = Infrastructure \| Customer Support: infra-incident, infra-monitor (who is on duty), support-monitor, support-triage (who tells users); monitors create today's row (`monitor-heartbeat.md` § Shift record) |
+| Roles and Assignments | `collection://{{id}}` | product-team-plan (roles per stage: `Responsibilities`, `Required Skills`, `Performed by` Human / Agent / Human + Agent, `Agent skills`, `Needed from`, `Load`; dropped roles → `On Hold`) |
+| Responsibilities (RASCI) | `collection://{{id}}` | product-team-plan (fills by role), every monitor-* digest (whom to @mention) |
+| Vulnerability Management | `collection://{{id}}` | security-monitor, dev-bugfix-verify (`Status` Identified → In Progress → Remediated → Verified; Accepted Risk — human only) |
+| Access Control Matrix | `collection://{{id}}` | access-bundle (a row per issued item of a resource this product owns — § Access register), security-monitor (review) |
+| Assets | `collection://{{id}}` | access-bundle (`Object (Asset)` of the ACM row; a new card only after the owner's "yes"), security-monitor |
+
+## Databases absent in this workspace
+
+The demo template (public plugins only) has no development, QA, operations, support or marketing-content
+databases: **Development Tasks, QA Test Cases, Incidents, Problems, Changes, Service Tickets, Support Tickets,
+Content Calendar, Marketing Tasks, Standard Operating Procedures** and the rest of the full version (so the demo
+Campaign Management has no `Tasks` / `Completion`). A database whose row in
+the table above is missing or has no ID **does not exist** for the skills:
+
+- **Reading** — skip it silently; never search for it by name, never fail because of it.
+- **Writing** — do not create the record anywhere else and do not imitate the absent database in Product Tasks,
+  Ideas or a page of your own. List such items in the handoff under **«Not filed — needs a work tracker»**
+  (one line each: kind — Bug / Work / QA case / Content —, what, link to the Idea or question it came from),
+  so nothing the user said is lost.
+- **Docs repository** — `docs repo` in § Scope is empty or still `{{docs_repo}}` (the docs template comes with the
+  full version): Notion is the only copy of requirements and plans. Skip the requirements mirror PR and any write
+  to `<docs repo>`, never create a repository for it; say once in the handoff that the git mirror of requirements
+  and the plans gate come with the full version.
+- **Handoff** — once, after that list, explain: «You are already breaking ideas down into concrete work
+  (bugs, tasks, test cases). This demo has no place for it on purpose: either use the full version of the
+  Startup with AI Dev template, where this work has its own process and skills (contact the author,
+  https://github.com/cthtuf), or define your own process for it — for example, connect the tracker you already use.»
+
+## Reference pages
+
+Pages (not databases) that skills read before writing. Company Overview hangs off the Homepage; the rest live in the product's Knowledge Base.
+
+| Page | URL | Used by |
+|---|---|---|
+| Name directory (team, partners, customers, brands; restricted access) | {{page_url}} | product-custdev — spelling of proper names in transcripts; unknown → [?] |
+| Company Overview: The Product, Vision & Strategy, Team, Roles and Responsibilities, Resources & Financial Plan | {{page_url}} | product-start — fills The Product and Vision & Strategy; product-team-plan — the team page (structure diagram, plan, gaps); product-resources-plan — the Resources & Financial Plan page; every product-*, marketing-monitor and dev-plan read them as the base (who, problem, goals, owners) |
+| Official facts: pilots and numbers | {{page_url}} | product-custdev — checks «what we said» to customers; marketing-monitor — the only source of numbers in cards |
+
+## Reading map by role
+
+What each group of skills **reads to reason** (beyond what it writes, in the table above). Before a conclusion,
+a skill checks the pages of its row that bear on it; a link to the record beats a retelling. Read is not write:
+writes stay as the table above says.
+
+| Group | Read when reasoning | Why |
+|---|---|---|
+| product-* | Company Overview pages, Ideas, Development Tasks, Product Questions, Product Requirements, Decision Log, Feature Requests (`Requests count` where present), User Research, Product Tasks, Support Tickets, Common Customer Questions, Problems (open = known issues), Release Calendar, Competitive Analysis, Service Catalog, SLA | Demand and pain come from users: FRs, tickets, recurring questions, interviews. A new idea or answer first checks the Decision Log and active requirements so it does not reverse a past decision silently. A gap that needs work, not just a decision, becomes a Product Task |
+| dev-* | Development Tasks, its Idea, Product Requirements (Active), Decision Log, Product Questions (open ones on the Idea block the plan), Problems and Incidents (for bugs), QA Test Cases, Service Catalog, SLI / SLO, Support Tickets (the user's symptom) | The plan implements what was decided; an unanswered question or a requirement conflict is asked, not guessed |
+| marketing-monitor | Development Tasks (Done), Ideas, Feature Requests, User Research, Support Tickets, Common Customer Questions, Help Center, Release Calendar, Content Calendar, Campaign Management, Asset Library (post-writing skills), Competitive Analysis, Clients (CRM, links only), Official facts | A story = an accepted change + the demand behind it + a checked fact |
+| support-* | Support Tickets, Help Center, Common Customer Questions, Customer Support KB, Problems, Incidents, Development Tasks, Feature Requests, Product Questions, Release Calendar, Service Catalog, SLA | An answer cites an article or a linked record; a known issue links to its Problem |
+| infra-*, security-monitor | Incidents, Problems, Service Tickets, Changes, Service Catalog, SLI / SLO / SLA, Service Alerts, Shifts, Vulnerability Management, Access Control Matrix, Assets, Development Tasks, SOPs | Every signal is matched to an open record before a new one is made |
+| handle-meeting-notes | **every row above** + Meetings | It routes meeting items to all roles, so it dedups against each role's open records |
+
+## Scope
+
+| Key | Value |
+|---|---|
+| This product | `{{product}}` |
+| GitHub org | `{{github_org}}` |
+| docs repo (plans, requirements mirror; optional) | `{{docs_repo}}` |
+| Content language (Notion records, reports, chat) | `{{content_language}}` — e.g. `ru`: fill every record, report, comment and chat message in Russian; property and option names stay as in the schema |
+
+The full version adds here observability, cluster and platform keys used by the development and operations plugins.
+
+## Link model (product knowledge)
+
+```
+Product Question ─ Ideas (required) / Development Tasks (optional) / Requirements (where the gap is)
+      │ answered by the Product Owner
+      ├─ Answer + Answered at + Status=Answered
+      └─ Decision Log (only if the answer changes product behaviour)
+              └─ Requirements: new REQ (Status=Active, Decisions=…) ─Supersedes→ old REQ (Status=Superseded)
+```
+
+Ideas and Requirements point at the **Service Catalog** through `Services` (two-way: the service page shows
+its `Ideas` and `Requirements`). A requirement with empty `Services` applies to the whole product. There is
+no `Product` property on requirements: a TeamSpace = one product.
+
+A requirement is never edited in place once Active: a change is a new record that Supersedes the old one.
+Requirements are mirrored into `requirements/` of the docs repo through a PR — see `requirements-mirror.md`; the
+merged file is what binds developers and the review bot. The skill that opens the PR puts its URL into the
+record's `Mirror PR`; empty `Mirror PR` on an Active requirement = not in the mirror.
+
+
+## Ready to reply — the handback
+Whoever resolves a linked record (`dev-bugfix-verify`, `dev-hotfix`, `infra-monitor` sweep, `infra-incident`,
+`product-answer-questions`, `product-review`, `marketing-monitor` — Feature Request completed, `support-monitor` — personal data request completed) does it **at once**, for each linked ticket not yet
+Ready to reply / Resolved / Closed:
+1. `Status = Ready to reply`, `Waiting for = Human`.
+2. A page comment that **mentions a person** (Notion user mention → they get a notification):
+   `Assigned To`; if empty — the ticket's creator (`created_by` of the page); if that is a bot/integration —
+   the person on the current shift in `Shifts` with `Team = Customer Support`. Text: "@<person> you can reply
+   to the customer: <what changed, in one line> (<link to the record>). The reply draft is on the ticket page."
+3. A reply draft in the «Reply draft» toggle (see `support-triage` Step 6).
+No contacts or personal data are copied out of the ticket. `support-triage` only catches tickets that
+were missed (linked record resolved, ticket still In Progress). After support replies: `Status = Waiting for
+customer`, `Waiting for = Customer`; closing follows the status flow above.

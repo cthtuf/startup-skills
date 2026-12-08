@@ -1,0 +1,39 @@
+# Extensions — what this fork adds to the skills
+
+**Fork-owned file** (see `FORKING.md`): upstream ships only `templates/extensions.md.template`; a fork commits
+its filled copy as `extensions.md` at the plugin root. Skills read it to route work that the generic skills do
+not cover. No file, or an empty table → the generic path only; a skill never fails because a row is missing.
+
+## Recipes — kind of change → skill
+
+When a plan, a fix or a change matches a row, the generic skill hands that part to the named skill (installed in
+this fork, usually in this plugin's `skills/`) and continues with the rest. The skill named here owns the details;
+generic skills do not repeat them.
+
+| Kind of change | Skill | Called from |
+|---|---|---|
+| {{kind, e.g. "a new service deployed to our cluster"}} | `{{skill}}` | {{dev-plan, dev-implement, infra-change …}} |
+
+## Stack profile
+
+Facts the generic skills need about this product's stack — one line each, the source of truth linked.
+
+| Key | Value |
+|---|---|
+| Frontend foundation (component library, tokens, rules) | {{e.g. shadcn/ui + Tailwind; rules in <docs repo>/…}} |
+| Design source | {{Figma project / none}} |
+| Deploy | {{how a service reaches prod: the recipe skill above or "manual, see SOP …"}} |
+| Package registries | {{public only / private: npm scope, PyPI index}} |
+| Ecosystem map | {{where repos and components are listed: components.md / docs repo path}} |
+| Cloud | {{cloud provider(s) and account per infra environment, e.g. "acme-cloud: prod, acme-prod"; infra repo; object storage endpoint}} |
+| Monitoring | {{balance exporter (deployment, metric `<prefix>_balance`, alerts) and the paid providers it reads, marking critical ones (e.g. "hosts DNS"); docs review bot GitHub App; runner work volume; or "none"}} |
+| Access model | {{access scripts config: `access.conf` filled / not used; platform Notion teamspace; who issues access (owner role)}} |
+
+## Monitoring checks — fork additions
+
+Extra rows for `infra-monitor` (same columns as its `references/checks.md`; ids must not reuse upstream ids).
+Empty table → the generic catalogue only.
+
+| id | kind | how | on hit |
+|---|---|---|---|
+| {{e.g. ext.partner-api}} | {{state / trend}} | {{exact query or command, threshold}} | {{Incident Sev N / Problem / Service Ticket}} |

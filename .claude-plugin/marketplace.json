@@ -1,0 +1,19 @@
+{
+  "name": "startup-skills",
+  "owner": { "name": "Sergey Yarlov", "url": "https://github.com/cthtuf" },
+  "metadata": {
+    "description": "Startup with AI Dev — skills for building a startup with AI agents. Install the base plugin, then only the role plugins you need."
+  },
+  "plugins": [
+    { "name": "startup", "source": "./plugins/startup",
+      "description": "Base — required by every role plugin: meeting notes and shared conventions. Public." },
+    { "name": "startup-product", "source": { "source": "github", "repo": "cthtuf/startup-product" },
+      "description": "Product — founders and product owners: product start, competitors, team plan, resources & financial plan, ideas, questions, custdev, product review. Public." },
+    { "name": "startup-product-ops", "source": { "source": "github", "repo": "cthtuf/startup-product-ops" },
+      "description": "Running product — exploratory testing, product monitor, support, marketing. Full version, by access." },
+    { "name": "startup-dev", "source": { "source": "github", "repo": "cthtuf/startup-dev" },
+      "description": "Development — plan → code → review → deploy → E2E, bugfix pipeline, hotfix. Full version, by access." },
+    { "name": "startup-ops", "source": { "source": "github", "repo": "cthtuf/startup-ops" },
+      "description": "Operations — infra changes, deploy manifests, incidents, on-call and security monitoring, access. Full version, by access." }
+  ]
+}
