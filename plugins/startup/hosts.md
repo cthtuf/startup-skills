@@ -9,7 +9,7 @@ never assumes one host.
 | What | Claude Code | Codex |
 |---|---|---|
 | Add the marketplace (in the product's folder) | `claude plugin marketplace add <org>/startup-skills` | `codex plugin marketplace add <org>/startup-skills` |
-| Install the plugin | `claude plugin install startup-product@startup-skills --scope project` (and `startup@startup-skills`) | `/plugins` in the Codex UI → install `<plugin>` |
+| Install the plugin | `claude plugin install startup-product@startup-skills --scope project` (and `startup@startup-skills`) | `/plugins` in the Codex UI → install `<plugin>` (no CLI command; per user — every project sees it, `~/.codex/config.toml`) |
 | Run a skill | `/<plugin>:<skill> <args>` | `$<plugin>:<skill> <args>` (`/skills` lists them) |
 | Start a session with a skill from the shell | `claude "/<plugin>:<skill> <url>"` | `codex '$<plugin>:<skill> <url>'` — single quotes, or the shell eats `$<plugin>` |
 | Headless run | `claude -p "/<plugin>:<skill> <args>"` | `codex exec '$<plugin>:<skill> <args>'` |
