@@ -7,18 +7,18 @@ This repository is the **marketplace** and the **base plugin**. Install the base
 installs only the plugins of your roles — every agent loads only the skills it needs, and every person gets access
 only to their area.
 
-| Plugin | For whom | Skills | Access |
-|---|---|---|---|
-| `startup` (here) | everyone | `setup-workstation` — the plugins of your roles, access, docs and connectors for one product; `handle-meeting-notes` — a meeting into decisions, tasks, questions and signals in Notion | public |
-| [`startup-product`](https://github.com/cthtuf/startup-product) | founder, product owner | `product-start`, `product-competitors`, `product-team-plan`, `product-resources-plan`, `product-new-idea`, `product-custdev`, `product-review` | public |
-| `startup-product-ops` | PM, PO, support, marketing | answering product questions, exploratory testing, product monitor, support triage and monitor, marketing monitor | private |
-| `startup-dev` | engineers, QA | plan → code → review gates → deploy → E2E, bugfix pipeline, hotfix | private |
-| `startup-ops` | DevOps, security | infra changes, deploy manifests, incidents, on-call and security monitors, access | private |
+| Plugin | For whom | Skills |
+|---|---|---|
+| `startup` (here) | everyone | `setup-workstation` — the plugins of your roles, access, docs and connectors for one product; `handle-meeting-notes` — a meeting into decisions, tasks, questions and signals in Notion |
+| [`startup-product`](https://github.com/cthtuf/startup-product) | founder, product owner | `product-start`, `product-competitors`, `product-team-plan`, `product-resources-plan`, `product-new-idea`, `product-custdev`, `product-review` |
+| `startup-product-ops` | PM, PO, support, marketing | answering product questions, exploratory testing, product monitor, support triage and monitor, marketing monitor |
+| `startup-dev` | engineers, QA | plan → code → review gates → deploy → E2E, bugfix pipeline, hotfix |
+| `startup-ops` | DevOps, security | infra changes, deploy manifests, incidents, on-call and security monitors, access |
 
-**Private plugins.** `startup-product-ops`, `startup-dev` and `startup-ops` are private repositories. The public skills mention
-them where the work continues there — without them the public skills stop at a Notion record in the right status.
-For access to them and the full Notion template — contact the author
-([github.com/cthtuf](https://github.com/cthtuf)).
+**Access.** `startup` and `startup-product` are public. `startup-product-ops`, `startup-dev` and `startup-ops`
+are private repositories: they install only with access, which comes together with the full Notion template —
+contact the author ([github.com/cthtuf](https://github.com/cthtuf)). Without them the public skills stop at a Notion
+record in the right status.
 
 ## Install
 

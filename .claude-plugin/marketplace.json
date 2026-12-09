@@ -8,7 +8,7 @@
     { "name": "startup", "source": "./plugins/startup",
       "description": "Base — required by every role plugin: workstation setup (installs the role plugins), meeting notes and shared conventions. Public." },
     { "name": "startup-product", "source": { "source": "github", "repo": "cthtuf/startup-product" },
-      "description": "Product — founders and product owners: product start, competitors, team plan, resources & financial plan, ideas, questions, custdev, product review. Public." },
+      "description": "Product — founders and product owners: product start, competitors, team plan, resources & financial plan, ideas, custdev, product review. Public." },
     { "name": "startup-product-ops", "source": { "source": "github", "repo": "cthtuf/startup-product-ops" },
       "description": "Running product — exploratory testing, product monitor, support, marketing. Private, by access." },
     { "name": "startup-dev", "source": { "source": "github", "repo": "cthtuf/startup-dev" },
