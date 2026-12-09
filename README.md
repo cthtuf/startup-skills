@@ -10,8 +10,8 @@ only to their area.
 | Plugin | For whom | Skills | Access |
 |---|---|---|---|
 | `startup` (here) | everyone | `setup-workstation` — the plugins of your roles, access, docs and connectors for one product; `handle-meeting-notes` — a meeting into decisions, tasks, questions and signals in Notion | public |
-| [`startup-product`](https://github.com/cthtuf/startup-product) | founder, product owner | `product-start`, `product-competitors`, `product-team-plan`, `product-resources-plan`, `product-new-idea`, `product-answer-questions`, `product-custdev`, `product-review` | public |
-| `startup-product-ops` | PM, support, marketing | exploratory testing, product monitor, support triage and monitor, marketing monitor | full version |
+| [`startup-product`](https://github.com/cthtuf/startup-product) | founder, product owner | `product-start`, `product-competitors`, `product-team-plan`, `product-resources-plan`, `product-new-idea`, `product-custdev`, `product-review` | public |
+| `startup-product-ops` | PM, PO, support, marketing | answering product questions, exploratory testing, product monitor, support triage and monitor, marketing monitor | full version |
 | `startup-dev` | engineers, QA | plan → code → review gates → deploy → E2E, bugfix pipeline, hotfix | full version |
 | `startup-ops` | DevOps, security | infra changes, deploy manifests, incidents, on-call and security monitors, access | full version |
 
