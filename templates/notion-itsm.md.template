@@ -6,8 +6,8 @@ never hard-code them. **Fork-owned file** (see README § «Fork model»): upstre
 `plugins/<org>/notion-itsm.md`.
 
 Skills named in «Used by» that are not part of `startup` / `startup-product` (dev-*, infra-*, security-*,
-support-*, product-test, product-monitor, marketing-monitor, access-bundle) come from the full version,
-Startup with AI Dev; without it those databases are simply filled by hand or left empty.
+support-*, product-test, product-monitor, marketing-monitor, access-bundle) come from the plugins `startup-product-ops`,
+`startup-dev` and `startup-ops`; without them those databases are simply filled by hand or left empty.
 
 Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
 
@@ -26,7 +26,7 @@ Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
 | Service Catalog | `collection://{{id}}` | product-new-idea (creates `In development` records; `Planning` only for records created by hand), infra-monitor, infra-incident, dev-implement, dev-hotfix (`Live users`, `Rollback`, `Agent Autonomy`) |
 | Service Alerts | `collection://{{id}}` | infra-monitor |
 | Support Tickets | `collection://{{id}}` | support-triage |
-| Feature Requests | `collection://{{id}}` | support-triage, product-custdev, product-monitor (`Requests count` rollup — full version only: it counts linked Support Tickets; absent in the demo), marketing-monitor (`Status = Completed` after confirmation, when every linked Idea is done) |
+| Feature Requests | `collection://{{id}}` | support-triage, product-custdev, product-monitor (`Requests count` rollup — only where Support Tickets exist: it counts the linked tickets; absent in the demo), marketing-monitor (`Status = Completed` after confirmation, when every linked Idea is done) |
 | User Research | `collection://{{id}}` | product-custdev (one record per interview; `Date`, `Respondent`, `Source`, relations `Ideas` ↔ `Related User Research` (Ideas count them in the `Interviews` rollup), `Feature Requests`, `Product Questions`, `Client` → Clients) |
 | Clients (CRM) | `collection://{{id}}` | product-custdev (card per customer: `Deal stage`, `Channel`, `Partner`, contacts, `Next step`, `Next contact`, `Counterparty check`, `User Research` ↔ User Research `Client`). Restricted access: the only database with people's names and contacts |
 | Content Calendar | `collection://{{id}}` | marketing-monitor (draft cards `Status = Idea`; relations `Ideas`, `Development Tasks`, `Feature Requests`, `Release`; `Waiting for`) |
@@ -56,7 +56,7 @@ Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
 
 The demo template (public plugins only) has no development, QA, operations, support or marketing-content
 databases: **Development Tasks, QA Test Cases, Incidents, Problems, Changes, Service Tickets, Support Tickets,
-Content Calendar, Marketing Tasks, Standard Operating Procedures** and the rest of the full version (so the demo
+Content Calendar, Marketing Tasks, Standard Operating Procedures** and the rest of the full template (so the demo
 Campaign Management has no `Tasks` / `Completion`). A database whose row in
 the table above is missing or has no ID **does not exist** for the skills:
 
@@ -65,12 +65,12 @@ the table above is missing or has no ID **does not exist** for the skills:
   Ideas or a page of your own. List such items in the handoff under **«Not filed — needs a work tracker»**
   (one line each: kind — Bug / Work / QA case / Content —, what, link to the Idea or question it came from),
   so nothing the user said is lost.
-- **Docs repository** — `docs repo` in § Scope is empty or still `{{docs_repo}}` (the docs template comes with the
-  full version): Notion is the only copy of requirements and plans. Skip the requirements mirror PR and any write
+- **Docs repository** — `docs repo` in § Scope is empty or still `{{docs_repo}}` (the docs template is the private
+  `startup-docs` repository): Notion is the only copy of requirements and plans. Skip the requirements mirror PR and any write
   to `<docs repo>`, never create a repository for it; say once in the handoff that the git mirror of requirements
-  and the plans gate come with the full version.
+  and the plans gate need a docs repository.
 - **Handoff** — once, after that list, explain: «You are already breaking ideas down into concrete work
-  (bugs, tasks, test cases). This demo has no place for it on purpose: either use the full version of the
+  (bugs, tasks, test cases). This demo has no place for it on purpose: either use the full
   Startup with AI Dev template, where this work has its own process and skills (contact the author,
   https://github.com/cthtuf), or define your own process for it — for example, connect the tracker you already use.»
 
@@ -108,7 +108,7 @@ writes stay as the table above says.
 | docs repo (plans, requirements mirror; optional) | `{{docs_repo}}` |
 | Content language (Notion records, reports, chat) | `{{content_language}}` — e.g. `ru`: fill every record, report, comment and chat message in Russian; property and option names stay as in the schema |
 
-The full version adds here observability, cluster and platform keys used by the development and operations plugins.
+Forks with `startup-dev` / `startup-ops` add here observability, cluster and platform keys used by those plugins.
 
 ## Link model (product knowledge)
 

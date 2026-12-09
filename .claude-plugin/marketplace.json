@@ -8,12 +8,12 @@
     { "name": "startup", "source": "./plugins/startup",
       "description": "Base — required by every role plugin: workstation setup (installs the role plugins), meeting notes and shared conventions. Public." },
     { "name": "startup-product", "source": { "source": "github", "repo": "cthtuf/startup-product" },
-      "description": "Product — founders and product owners: product start, competitors, team plan, resources & financial plan, ideas, questions, custdev, product review. Public." },
+      "description": "Product — founders and product owners: product start, competitors, team plan, resources & financial plan, ideas, custdev, product review. Public." },
     { "name": "startup-product-ops", "source": { "source": "github", "repo": "cthtuf/startup-product-ops" },
-      "description": "Running product — exploratory testing, product monitor, support, marketing. Full version, by access." },
+      "description": "Running product — exploratory testing, product monitor, support, marketing. Private, by access." },
     { "name": "startup-dev", "source": { "source": "github", "repo": "cthtuf/startup-dev" },
-      "description": "Development — plan → code → review → deploy → E2E, bugfix pipeline, hotfix. Full version, by access." },
+      "description": "Development — plan → code → review → deploy → E2E, bugfix pipeline, hotfix. Private, by access." },
     { "name": "startup-ops", "source": { "source": "github", "repo": "cthtuf/startup-ops" },
-      "description": "Operations — infra changes, deploy manifests, incidents, on-call and security monitoring, access. Full version, by access." }
+      "description": "Operations — infra changes, deploy manifests, incidents, on-call and security monitoring, access. Private, by access." }
   ]
 }

@@ -26,7 +26,7 @@ at your forks (`"repo": "<org>/<fork>"`); delete the entries of repos you did no
 Common to every fork (do it in each one):
 
 1. `git remote add upstream <url of the repository you forked>` — keep the fork syncable; upstream is whatever you forked, nothing else.
-2. Notion: duplicate the «Startup with AI Dev» template ([public demo](https://gifted-profit-a25.notion.site/Startup-with-AI-Dev-Demo-Homepage-f7da34ceee6082b39ff88121ab74eeb6); the full version comes with access to the private repositories) into the product's teamspace (unsync synced blocks first,
+2. Notion: duplicate the «Startup with AI Dev» template ([public demo](https://gifted-profit-a25.notion.site/Startup-with-AI-Dev-Demo-Homepage-f7da34ceee6082b39ff88121ab74eeb6); the full template comes with access to the private repositories) into the product's teamspace (unsync synced blocks first,
    otherwise edits in the product change the template).
 3. `extensions.md` at the plugin root, from `templates/extensions.md.template`: the skills your product adds
    (§ Recipes) and its stack (§ Stack profile). Nothing to add → keep the empty table.
