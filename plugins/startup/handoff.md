@@ -5,7 +5,7 @@ Write this block in the user's language.
 Every `startup` / `startup-product` skill ends with a **"What's next"** block — a clear guide for the user
 (usually a product manager, not an engineer): what came out, what to send to whom and what to do
 next by hand. **Single source**; skills link here and do NOT duplicate the format — so the skills
-(and those of the full version, Startup with AI Dev) do not drift apart.
+(and those of the other plugins) do not drift apart.
 
 The user may never have opened a developer terminal. A skill's work is not "done" until they have
 a list of links and a step-by-step plan of what to do with them. The technical output (which commands
@@ -51,15 +51,15 @@ If there is nobody to send to (the artifact is for the user themselves, a knowle
 ### 4. Next steps — a numbered checklist
 Number the actions **in execution order**. On each step mark **who does it**:
 - `[you]` — the user's action (send a link, wait for the merge, press a button);
-- `[skill: <name>]` — run another skill (and with what input). A skill from the full version
+- `[skill: <name>]` — run another skill (and with what input). A skill from another plugin
   (`startup-dev` and others) is named only if that plugin is installed; otherwise name the manual step
-  (`[developer]`) and say that the pipeline is part of Startup with AI Dev — for access contact the author, https://github.com/cthtuf;
+  and who does it (`[developer]`, `[PO]`, `[QA]`);
 - `[developer]` / `[operator]` — what an engineer must do (merge, `apply`, secrets, DNS).
 
 No "deploy later" without saying *how* and *who*. Example:
 1. `[you]` Send PR `<url>` to the developers for review.
-2. `[skill: dev-respond-review]` (full version) When they leave comments — run it with this link, it will process them.
-3. `[skill: dev-implement]` (full version) When the PR is **approved and merged** — run it, passing the link to the plan.
+2. `[skill: dev-respond-review]` When they leave comments — run it with this link, it will process them.
+3. `[skill: dev-implement]` When the PR is **approved and merged** — run it, passing the link to the plan.
 
 ### 5. Needs a human (sign-off / operations)
 List separately what the skill **cannot/must not** do itself, so the result does not look
@@ -75,7 +75,7 @@ Name **who** confirms it and **why** it is on a human (money/access/irreversibil
 - **In the user's language.** Technical identifiers (repo, PR url,
   skill names, commands) — as is.
 
-## Mini example (a development skill of the full version, 2 repositories, not deployed yet)
+## Mini example (a development skill of `startup-dev`, 2 repositories, not deployed yet)
 
 > **What's next**
 >

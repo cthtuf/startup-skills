@@ -8,13 +8,13 @@ argument-hint: [meeting link | transcript file | --unprocessed] — no argument 
 
 > **Language.** Talk to the user in the user's language: questions, options, drafts, text written to Notion / PRs and the "What's next" block. Section and field names quoted in this file are canonical; render them in the user's language unless they are database properties or values.
 
-> **Demo / public install.** Databases missing from `notion-itsm.md` (Development Tasks, QA Test Cases, Support Tickets, Content Calendar…) follow `notion-itsm.md` § «Databases absent in this workspace»: skip them when reading; never file their records elsewhere — list them in the handoff and suggest the full version or the user's own process.
+> **Demo / public install.** Databases missing from `notion-itsm.md` (Development Tasks, QA Test Cases, Support Tickets, Content Calendar…) follow `notion-itsm.md` § «Databases absent in this workspace»: skip them when reading; never file their records elsewhere — list them in the handoff and suggest the full Notion template or the user's own process.
 
 A meeting is where incidents, user requests, problems and decisions are said aloud; if nobody writes them down,
 the other skills never see them. This skill sits **above** the others: it reads the meeting and routes each item
 to the database the owning role works from, so `product-*`, `dev-*`, `infra-*`, `support-*`, `security-monitor`
 and `marketing-monitor` pick them up on their next pass (`product-*` ship in `startup-product`; the dev / infra /
-support / security / marketing skills belong to the full version, Startup with AI Dev — without it the records
+support / security / marketing skills ship in `startup-product-ops`, `startup-dev` and `startup-ops` — without them the records
 simply wait in Notion for the people in those roles). It never acts on an item itself — it records it.
 
 Databases, link models and «Reading map by role» — `notion-itsm.md` (product fork of the template). This skill uses **every row**
@@ -101,8 +101,7 @@ Finish with a **"What's next"** block per the `handoff.md` canon:
 - **Artifacts:** table "item → record (full link) → new / comment / skipped"; link to the meeting and the Agent Run.
 - **Send:** to the organizer — a link to the "Processed" section; to owners — their records (via @ in Notion).
 - **Next steps:** by role — `product-new-idea` / `product-answer-questions` `[PO]`; for developers and on-call —
-  if `startup-dev` / `startup-ops` (full version) are installed, `dev-bug-research` / `dev-plan` `[developer]` and
-  `infra-incident` `[on-call]`; otherwise `[developer]` / `[on-call]` pick the records up from Notion by hand, and
-  say once that the development and operations pipeline is part of Startup with AI Dev — for access contact the author, https://github.com/cthtuf;
+  if `startup-dev` / `startup-ops` are installed, `dev-bug-research` / `dev-plan` `[developer]` and
+  `infra-incident` `[on-call]`; otherwise `[developer]` / `[on-call]` pick the records up from Notion by hand;
   replies to customers `[support]`, cards `[marketing]`.
 - **Needs a human:** "clarify" items, approval of Changes, Decision Log decisions.

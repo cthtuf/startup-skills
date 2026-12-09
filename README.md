@@ -11,13 +11,13 @@ only to their area.
 |---|---|---|---|
 | `startup` (here) | everyone | `setup-workstation` — the plugins of your roles, access, docs and connectors for one product; `handle-meeting-notes` — a meeting into decisions, tasks, questions and signals in Notion | public |
 | [`startup-product`](https://github.com/cthtuf/startup-product) | founder, product owner | `product-start`, `product-competitors`, `product-team-plan`, `product-resources-plan`, `product-new-idea`, `product-custdev`, `product-review` | public |
-| `startup-product-ops` | PM, PO, support, marketing | answering product questions, exploratory testing, product monitor, support triage and monitor, marketing monitor | full version |
-| `startup-dev` | engineers, QA | plan → code → review gates → deploy → E2E, bugfix pipeline, hotfix | full version |
-| `startup-ops` | DevOps, security | infra changes, deploy manifests, incidents, on-call and security monitors, access | full version |
+| `startup-product-ops` | PM, PO, support, marketing | answering product questions, exploratory testing, product monitor, support triage and monitor, marketing monitor | private |
+| `startup-dev` | engineers, QA | plan → code → review gates → deploy → E2E, bugfix pipeline, hotfix | private |
+| `startup-ops` | DevOps, security | infra changes, deploy manifests, incidents, on-call and security monitors, access | private |
 
-**Full version.** `startup-product-ops`, `startup-dev` and `startup-ops` are private. The public skills mention
+**Private plugins.** `startup-product-ops`, `startup-dev` and `startup-ops` are private repositories. The public skills mention
 them where the work continues there — without them the public skills stop at a Notion record in the right status.
-For access to the full version and the full Notion template — contact the author
+For access to them and the full Notion template — contact the author
 ([github.com/cthtuf](https://github.com/cthtuf)).
 
 ## Install
