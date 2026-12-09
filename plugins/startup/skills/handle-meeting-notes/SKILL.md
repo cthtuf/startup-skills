@@ -8,7 +8,7 @@ argument-hint: [meeting link | transcript file | --unprocessed] — no argument 
 
 > **Language.** Talk to the user in the user's language: questions, options, drafts, text written to Notion / PRs and the "What's next" block. Section and field names quoted in this file are canonical; render them in the user's language unless they are database properties or values.
 
-> **Demo / public install.** Databases missing from `notion-itsm.md` (Development Tasks, QA Test Cases, Support Tickets, Content Calendar…) follow `notion-itsm.md` § «Databases absent in this workspace»: skip them when reading; never file their records elsewhere — list them in the handoff and suggest the full Notion template or the user's own process.
+> **Demo / public install.** Databases missing from `notion-itsm.md` (Development Tasks, QA Test Cases, Support Tickets, Content Calendar, Campaign Management, Marketing Tasks, Organizational Enhancements, Agent Runs…) follow `notion-itsm.md` § «Databases absent in this workspace»: skip them when reading; never file their records elsewhere — list them in the handoff and suggest the full Notion template or the user's own process.
 
 A meeting is where incidents, user requests, problems and decisions are said aloud; if nobody writes them down,
 the other skills never see them. This skill sits **above** the others: it reads the meeting and routes each item
@@ -87,7 +87,7 @@ the role, never the speaker by default.
 ## Finish
 - On the meeting page: a section "Processed" — the table with full links; `Processed at` = now.
 - Items "clarify" → one comment on the meeting mentioning the organizer (`Created by`; for source B — the person who gave the transcript).
-- Agent Run «handle-meeting-notes <meeting name>» with counts (items, new, comments, skipped).
+- Agent Run «handle-meeting-notes <meeting name>» with counts (items, new, comments, skipped) — only where Agent Runs exists; otherwise the counts go into the handoff.
 
 ## Guardrails
 - Records only: never fix, deploy, approve a Change, answer a customer, publish, or set a status beyond the first
@@ -98,7 +98,7 @@ the role, never the speaker by default.
 
 ## What's next — mandatory handoff
 Finish with a **"What's next"** block per the `handoff.md` canon:
-- **Artifacts:** table "item → record (full link) → new / comment / skipped"; link to the meeting and the Agent Run.
+- **Artifacts:** table "item → record (full link) → new / comment / skipped"; link to the meeting and the Agent Run (if any).
 - **Send:** to the organizer — a link to the "Processed" section; to owners — their records (via @ in Notion).
 - **Next steps:** by role — `product-new-idea` / `product-answer-questions` `[PO]`; for developers and on-call —
   if `startup-dev` / `startup-ops` are installed, `dev-bug-research` / `dev-plan` `[developer]` and

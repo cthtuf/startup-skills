@@ -41,6 +41,7 @@ Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
 | Marketing Tasks | `collection://{{id}}` | handle-meeting-notes (marketing work agreed at a meeting: `Campaign`, `Assignee`, `Due`); marketing-monitor (read: open tasks of a running campaign) |
 | Asset Library | `collection://{{id}}` | marketing skills that write posts (logos, brand book, approved visuals — take files from here, never invent) |
 | Meetings | `collection://{{id}}` | handle-meeting-notes (reads page + transcript, or creates the record from an attached transcript file; sets `Processed at`); every skill may read a linked meeting as context |
+| Organizational Enhancements | `collection://{{id}}` | handle-meeting-notes (a process change agreed at a meeting → a record; the owner decides) |
 | SLI / SLO | `collection://{{id}}` | infra-monitor, infra-incident, dev-plan, dev-implement (read: what «healthy» means for a service) |
 | SLA | `collection://{{id}}` | product-* (what we promised customers), support-* (response times), infra-incident (breach = Sev up) |
 | Agent Runs | `collection://{{id}}` | every monitor-* skill, infra-incident (one record per pass / digest) |
@@ -55,9 +56,9 @@ Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
 ## Databases absent in this workspace
 
 The demo template (public plugins only) has no development, QA, operations, support or marketing-content
-databases: **Development Tasks, QA Test Cases, Incidents, Problems, Changes, Service Tickets, Support Tickets,
-Content Calendar, Marketing Tasks, Standard Operating Procedures** and the rest of the full template (so the demo
-Campaign Management has no `Tasks` / `Completion`). A database whose row in
+databases: **Development Tasks, QA Test Cases, Release Calendar, Incidents, Problems, Changes, Service Tickets,
+Support Tickets, Common Customer Questions, SLA, Content Calendar, Campaign Management, Marketing Tasks,
+Organizational Enhancements, Agent Runs** and the rest of the full template. A database whose row in
 the table above is missing or has no ID **does not exist** for the skills:
 
 - **Reading** — skip it silently; never search for it by name, never fail because of it.
