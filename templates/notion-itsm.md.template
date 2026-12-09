@@ -6,7 +6,7 @@ never hard-code them. **Fork-owned file** (see README § «Fork model»): upstre
 `plugins/<org>/notion-itsm.md`.
 
 Skills named in «Used by» that are not part of `startup` / `startup-product` (dev-*, infra-*, security-*,
-support-*, product-test, product-monitor, product-answer-questions, marketing-monitor, access-bundle) come from the full version,
+support-*, product-test, product-monitor, marketing-monitor, access-bundle) come from the full version,
 Startup with AI Dev; without it those databases are simply filled by hand or left empty.
 
 Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}

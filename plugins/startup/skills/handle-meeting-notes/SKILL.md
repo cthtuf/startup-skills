@@ -63,7 +63,7 @@ never guessed.
 | A user request heard from a customer or support | Feature Request (+1 to the existing one) linked to the ticket / Idea | product |
 | An open question the PO must decide | Product Question (`Ideas` required, `Source = Other`, `Raised by` = speaker) | product |
 | Work the PO must do to decide (research, numbers, interviews) | Product Task (`Idea`, `Product Questions`, `Assign`, `Deadline`) | product |
-| A decision that changes product behaviour | Decision Log draft linked to the Product Question it answers; a requirement change → offer `product-answer-questions` (full version; otherwise the PO answers in Notion per `requirements-mirror.md` § «Recording an answer») | product |
+| A decision that changes product behaviour | Decision Log draft linked to the Product Question it answers; a requirement change → offer `product-answer-questions` | product |
 | An answer owed to a user | comment on the Support Ticket; Ready to reply only by `notion-itsm.md` § «Ready to reply» | support |
 | Infra work outside code (top up, rotate, resize) | Service Ticket | infra |
 | A risky prod change agreed | Changes (RFC), `Status` = draft — approval stays human | infra |
@@ -100,7 +100,7 @@ the role, never the speaker by default.
 Finish with a **"What's next"** block per the `handoff.md` canon:
 - **Artifacts:** table "item → record (full link) → new / comment / skipped"; link to the meeting and the Agent Run.
 - **Send:** to the organizer — a link to the "Processed" section; to owners — their records (via @ in Notion).
-- **Next steps:** by role — `product-new-idea` `[PO]`, and `product-answer-questions` `[PO]` if `startup-product-ops` (full version) is installed; for developers and on-call —
+- **Next steps:** by role — `product-new-idea` / `product-answer-questions` `[PO]`; for developers and on-call —
   if `startup-dev` / `startup-ops` (full version) are installed, `dev-bug-research` / `dev-plan` `[developer]` and
   `infra-incident` `[on-call]`; otherwise `[developer]` / `[on-call]` pick the records up from Notion by hand, and
   say once that the development and operations pipeline is part of Startup with AI Dev — for access contact the author, https://github.com/cthtuf;
