@@ -112,6 +112,12 @@ After a successful run ask "delete the source file?" and on "yes" run `shred -u 
   `npm view` outside a repo: without the repo's `.npmrc` it asks public npmjs).
   Tell the person to open a new terminal (the vars come from `~/.bashrc`/`~/.zshrc`); no bundle keys → "ask the
   owner for a registry account (access-bundle)". Never `poetry config http-basic` (keyring) or a password in `.npmrc`.
+- `developer`: git hooks of the service repos. Each clone in the workspace with a `.pre-commit-config.yaml` (e.g. the
+  `spec-map` hook that regenerates a service's `spec/MAP.<domain>.md` and `spec/matrix.json` before a commit) →
+  `pre-commit install --install-hooks` in it (idempotent: re-running only rewrites the same hook). No `pre-commit` on
+  `PATH` → `pipx install pre-commit` (or `uv tool install pre-commit`) after "yes", then the same. The `spec-map` hook
+  finds the docs clone next to the service clone (§ 3.3), so no setting is needed; repos cloned later by
+  `bin/clone.sh` get their hooks there. A failing install → show its last line and go on.
 - `developer`: Figma if asked — `claude mcp add --scope local --transport http figma https://mcp.figma.com/mcp`,
   then **[human]** `/mcp` → figma → authenticate. **[human]** Chrome profile with «Claude in Chrome» for `dev-e2e`.
 - `qa`: **[human]** Chrome profile with «Claude in Chrome», signed in to the sandbox account the script printed.
