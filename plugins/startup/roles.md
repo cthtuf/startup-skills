@@ -3,7 +3,8 @@
 The single source of the roles. Read by `setup-workstation` (this plugin: the person sets up the machine) and by
 `access-bundle` (the ops plugin: the owner issues access; the bundle format, where each value goes, registries,
 Forgejo accounts and the access registers — `access.md` of the ops plugin). One person × one product.
-`§ Scope` below = `notion-itsm.md` § Scope.
+`§ Scope` below = `notion-itsm.md` § Scope (the project's map, found by `config.md`). A project on the demo
+template has no roles to set up: `setup` installs the product plugin and stops there.
 
 ## Roles
 A person may have several roles; the needs add up.

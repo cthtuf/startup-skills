@@ -4,16 +4,22 @@
 
 These skills work best together with the public Notion template **Startup with AI Dev** — https://gifted-profit-a25.notion.site/Startup-with-AI-Dev-Demo-Homepage-f7da34ceee6082b39ff88121ab74eeb6. The skills read and write its databases and pages
 (ideas, research, competitors, plans, development tasks, incidents and so on) and never hard-code their IDs: every ID comes
-from `notion-itsm.md` at the plugin root.
+from the project's `notion-itsm.md`, found by `config.md`.
 
-To use the skills:
+To use the skills — no fork needed:
 
-1. Duplicate the template into your Notion workspace (Duplicate in the top-right corner of the template page).
-2. Fork this repository (see below) and, while forking, put the data source IDs of **your duplicate's** databases and
-   the URLs of its reference pages into `notion-itsm.md` (from `templates/notion-itsm.md.template`).
+1. Duplicate the template into your Notion workspace (Duplicate in the top-right corner of the template page). One
+   duplicate per project or hypothesis; make as many as you like.
+2. Install the plugins once (README § Install), make a folder for the project and run `/startup:setup` there with
+   the link to your duplicate's Homepage. It finds the databases and writes the map to `.startup/notion-itsm.md`
+   of that folder; the skills read it from there (`config.md`).
 
-Before a skill writes to Notion: if `notion-itsm.md` is missing or still has `{{…}}` placeholders, stop and tell
-the user to duplicate the template and fill the file — never guess IDs and never write into the template itself.
+A fork (see below) is needed only for your own command prefix or your own skills; a fork may commit
+`notion-itsm.md` at the plugin root instead of running `setup`.
+
+Before a skill touches Notion: no map (`config.md` § Lookup) or one with `{{…}}` placeholders → stop and send the
+user to `/startup:setup` — never guess IDs, never look a database up by name and never write into the template
+itself.
 
 ## Forking and sync
 

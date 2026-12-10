@@ -8,6 +8,8 @@ argument-hint: [meeting link | transcript file | --unprocessed] — no argument 
 
 > **Language.** Talk to the user in the user's language: questions, options, drafts, text written to Notion / PRs and the "What's next" block. Section and field names quoted in this file are canonical; render them in the user's language unless they are database properties or values.
 
+> **Project config.** `notion-itsm.md` and `extensions.md` below are this project's files, found by `config.md` (plugin root) — usually `.startup/` of the project folder, written by `/startup:setup`. No map → stop before touching Notion and send the person to `/startup:setup`. IDs come only from the map, never from a search by name.
+
 > **Demo / public install.** Databases missing from `notion-itsm.md` (Development Tasks, QA Test Cases, Support Tickets, Content Calendar, Campaign Management, Marketing Tasks, Organizational Enhancements, Agent Runs…) follow `notion-itsm.md` § «Databases absent in this workspace»: skip them when reading; never file their records elsewhere — list them in the handoff and suggest the full Notion template or the user's own process.
 
 A meeting is where incidents, user requests, problems and decisions are said aloud; if nobody writes them down,
@@ -17,7 +19,7 @@ and `marketing-monitor` pick them up on their next pass (`product-*` ship in `st
 support / security / marketing skills ship in `startup-product-ops`, `startup-dev` and `startup-ops` — without them the records
 simply wait in Notion for the people in those roles). It never acts on an item itself — it records it.
 
-Databases, link models and «Reading map by role» — `notion-itsm.md` (product fork of the template). This skill uses **every row**
+Databases, link models and «Reading map by role» — `notion-itsm.md` (the project's map). This skill uses **every row**
 of the reading map: before writing an item it reads that role's pages to find the existing record.
 
 ## Input

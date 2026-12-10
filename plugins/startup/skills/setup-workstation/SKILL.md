@@ -1,6 +1,6 @@
 ---
 name: setup-workstation
-description: Set up a person's workstation for THIS product by their roles — installs the role plugins, then applies the owner's access file, private registries, docs and connectors; run in the product folder. Activates on «настрой рабочее место», «настрой мне окружение», «у меня файл доступа»; "setup workstation".
+description: Set up a person's workstation for THIS product by their roles (the full template; a new project starts with `setup`) — installs the role plugins, then applies the owner's access file, private registries, docs and connectors; run in the product folder. Activates on «настрой рабочее место», «настрой мне окружение», «у меня файл доступа»; "setup workstation".
 argument-hint: [path to the access file] — without an argument it asks
 ---
 
@@ -22,8 +22,12 @@ one step at a time. This skill lives in the base plugin, which every role instal
   repo — the `source` there. Codex: plugins are per user (`~/.codex/config.toml`); `<market>` is the marketplace
   the person added with `codex plugin marketplace add` (`hosts.md`), and `/plugins` lists its plugins.
 - Product values — `notion-itsm.md` § Scope: product label, cluster, docs repo, platform docs repo, monitoring
-  stacks, `forge host`. Read it at `<role root>` (§ 2) once a role plugin is installed: the role plugins carry the
-  full § Scope; before that — the copy at `<base root>`.
+  stacks, `forge host`. Find it by `config.md` (base plugin root) § Lookup: the project's `.startup/` written by
+  `setup`, else a fork's copy — at `<role root>` (§ 2) once a role plugin is installed (the role plugins carry the
+  full § Scope), before that at `<base root>`. None found → run `setup` of this plugin first: it links the folder
+  to the Notion template and calls this skill for the full template. § Scope rows still `—` (`GitHub org`,
+  `docs repo` after `setup`) → ask the person for them in § 1 and write them into `.startup/notion-itsm.md`
+  (only there, never into a fork's file).
 - Product dir = the current folder. It must not be the workspace itself (the folder with the repo clones): if the
   current folder holds `*-docs`/`infra` clones, stop and say "run me from the product folder, e.g.
   `<workspace>/<Product>`". Workspace = `$<PREFIX>_WORKSPACE`, else the parent folder.
@@ -56,6 +60,17 @@ marketplace, `want` or `other`, by `roles.md` § Plugins (roles add up; names ma
   `*-product` is there) → do § 3 without the Forgejo and `forge` parts, skip § 4, and say which plugin is missing.
 - Tell the person: the new plugins' skills (monitors, `dev-*`…) load in a new session or after `/reload-plugins`;
   running this skill again continues where it stopped.
+- **Complete the project's map** (only when it is `<product dir>/.startup/notion-itsm.md`, written by `setup`; a fork's
+  file is the fork's business). The role plugins' template `<role root>/templates/notion-itsm.md.template` has more
+  than the base one: § Scope keys (`Cluster`, `forge host`, `review bot`, `env prefix`…) and sections (Product docs
+  repos, Platform, Access register). Every key and section of that template missing from the map → add it, with
+  `—` for a value nobody gave yet, also in the prose of an added section (`{{product}}` → `This product`); never
+  leave a `{{…}}`: a map with placeholders counts as missing (`config.md`). Then ask
+  the person, in one question, the values the roles chosen in § 1 need (`GitHub org`, `docs repo` and `platform docs
+  repo` for everyone; `forge host` / `forgejo repos` if the product is on Forgejo; `Cluster` for `devops`); a value
+  they do not know → `—` and «ask the owner». The product's `components.md` and the owner's `access.conf` go into
+  `<product dir>/.startup/` too (the owner sends them with the access file; a missing one is named in the handoff).
+  Copy the map to `notion-itsm.md.bak` before writing.
 
 ## 3. Base (every role)
 1. GitHub (every repo not on Forgejo, `forge.md` at `<role root>`): `gh auth status` and `gh repo view <docs repo>` pass (a docs repo on
