@@ -50,7 +50,17 @@ Common to every fork (do it in each one):
 
 
 Fork-owned in `startup-skills`: `extensions.md`, `.claude-plugin/marketplace.json` (your forks, your marketplace name and owner),
-`plugins/startup/notion-itsm.md`, `templates/project-settings.json` (your marketplace repo).
+`plugins/startup/notion-itsm.md`, `plugins/startup/company.conf`, `templates/project-settings.json` (your marketplace repo).
+
+**A company serving several products** commits no `notion-itsm.md`: each product's map lives in `.startup/` of its
+docs repository and `/startup:setup` links the product folder to it. It commits `plugins/startup/company.conf`
+instead, so `setup` proposes the right place for a new product's docs repository:
+
+```
+GITHUB_ORG=<org>
+DOCS_UPSTREAM=<org>/<company>-docs
+DOCS_REPOS=<org>/<product-a>-docs <org>/<product-b>-docs https://<forgejo host>/<org>/<product-c>-docs.git
+```
 
 ## Sync with upstream
 
