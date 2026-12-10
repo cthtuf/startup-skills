@@ -62,14 +62,20 @@ marketplace, `want` or `other`, by `roles.md` § Plugins (roles add up; names ma
   running this skill again continues where it stopped.
 - **Complete the project's map** (only when it is `<product dir>/.startup/notion-itsm.md`, written by `setup`; a fork's
   file is the fork's business). The role plugins' template `<role root>/templates/notion-itsm.md.template` has more
-  than the base one: § Scope keys (`Cluster`, `forge host`, `review bot`, `env prefix`…) and sections (Product docs
-  repos, Platform, Access register). Every key and section of that template missing from the map → add it, with
-  `—` for a value nobody gave yet, also in the prose of an added section (`{{product}}` → `This product`); never
-  leave a `{{…}}`: a map with placeholders counts as missing (`config.md`). Then ask
-  the person, in one question, the values the roles chosen in § 1 need (`GitHub org`, `docs repo` and `platform docs
-  repo` for everyone; `forge host` / `forgejo repos` if the product is on Forgejo; `Cluster` for `devops`); a value
-  they do not know → `—` and «ask the owner». The product's `components.md` and the owner's `access.conf` go into
-  `<product dir>/.startup/` too (the owner sends them with the access file; a missing one is named in the handoff).
+  than the base one. Merge it into the map:
+  - **§ Scope** — take the template's section (its heading, prose and every key) in place of the map's; carry over
+    the map's values (`This product`, `Content language`…) and keep its `Homepage` and `Template edition` rows right
+    after `This product`;
+  - **sections the map lacks** (Platform, Access register, Link model (operations), Link model (support)…) — add them;
+    leave out Product docs repos (only for a fork serving several products);
+  - **values nobody gave yet** — `—`, also in the prose of an added section (`{{product}}` → `This product`); a
+    database row whose data source nobody gave (Platform Incidents / Problems, Platform Assets / ACM) → leave the row
+    out: absent for the skills. Never leave a `{{…}}`: a map with placeholders counts as missing (`config.md`).
+  Then ask the person, in one question, the values the roles chosen in § 1 need (`GitHub org`, `docs repo` and
+  `platform docs repo` for everyone; `forge host` / `forgejo repos` if the product is on Forgejo; `Cluster` for
+  `devops`); a value they do not know → `—` and «ask the owner». The product's `components.md` and the owner's
+  `access.conf` go into `<product dir>/.startup/` too (the owner sends them with the access file; a missing one is
+  named in the handoff).
   Copy the map to `notion-itsm.md.bak` before writing.
 
 ## 3. Base (every role)
