@@ -12,7 +12,21 @@ two by writing the project's files into `<project folder>/.startup/`:
 | `access.conf` | values of the access scripts: registries, Langfuse, infra (`access.md` § Fork config of the ops plugin) | only when access bundles are issued |
 
 Wherever a skill, a hook or a script names one of these files, it means the file found here, not a file of the
-plugin. Shell code finds them with `scripts/project-config.sh` of the role plugins (same rules).
+plugin. Shell code finds them with `scripts/project-config.sh` (same rules; a copy in the base plugin and in the role
+plugins that run scripts).
+
+## Session line
+The base plugin's SessionStart hook (`hooks/project-config-line.sh`) runs § Lookup once and puts one line into the
+session: `project config: <folder> (<files found>) — product <This product>`, or `project config: none` when the folder
+is not linked. A skill takes the files from that folder as they are:
+- **No search.** With the line in the session, do not read this file or look for `.startup/` again; read § Lookup only
+  when the line is missing (a host without hooks, the base plugin not installed) or names a file that is not there.
+- **Once per session.** A config file already read in this session is not read again by the next skill; read it
+  again only when it changed (a merged PR in the docs repository, a re-run of `setup`) or after the conversation
+  was compacted and its content is gone.
+- `project config: none` → § Lookup step 4: stop before Notion and send the person to `setup`.
+- `setup` that has just written or linked `.startup/` names that folder in its handoff; the rest of the session takes
+  it from there instead of the line printed at the start.
 
 ## Lookup
 `notion-itsm.md` decides the place — first hit wins; the other files come from the same place, and a file missing
