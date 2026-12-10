@@ -10,7 +10,7 @@ To use the skills — no fork needed:
 
 1. Duplicate the template into your Notion workspace (Duplicate in the top-right corner of the template page). One
    duplicate per project or hypothesis; make as many as you like.
-2. Install the plugins once (README § Install), make a folder for the project and run `/startup:setup` there with
+2. Install the plugins once (README § Install), make a folder for the project and run `/<base>:setup` (`<base>` — the installed base plugin's name, `config.md` § Plugin names) there with
    the link to your duplicate's Homepage. It finds the databases and writes the map to `.startup/notion-itsm.md`
    of that folder; the skills read it from there (`config.md`).
 
@@ -18,7 +18,7 @@ A fork (see below) is needed only for your own command prefix or your own skills
 `notion-itsm.md` at the plugin root instead of running `setup`.
 
 Before a skill touches Notion: no map (`config.md` § Lookup) or one with `{{…}}` placeholders → stop and send the
-user to `/startup:setup` — never guess IDs, never look a database up by name and never write into the template
+user to `/<base>:setup` — never guess IDs, never look a database up by name and never write into the template
 itself.
 
 ## Forking and sync
