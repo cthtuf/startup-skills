@@ -67,4 +67,16 @@ expect "root in Codex: the plugin cache" "$TMP/codex/plugins/cache/acme-skills/a
 printf '{"acme-skills": {"installLocation": "%s"}}' "$TMP/market" >"$TMP/known.json"
 expect "manifest of the market" "$M" "$(KNOWN_MARKETPLACES="$TMP/known.json" bash "$SCRIPT" manifest acme-skills)"
 
+# edition: a role plugin beyond *-product that the person can reach → full
+E="$TMP/edition.json"
+printf '%s' '{"plugins":[{"name":"acme","source":"./plugins/startup"},{"name":"acme-product","source":{"source":"github","repo":"o/acme-product"}},{"name":"acme-dev","source":{"source":"github","repo":"o/acme-dev"}},{"name":"acme-ops","source":{"source":"git","url":"https://git.example/o/acme-ops.git"}}]}' >"$E"
+expect "edition: no access to private plugins → demo" demo "$(REPO_PROBE=false bash "$SCRIPT" edition "$E")"
+expect "edition: access → full" full "$(REPO_PROBE=true bash "$SCRIPT" edition "$E")"
+printf '#!/bin/sh\n[ "$1" = "https://git.example/o/acme-ops.git" ]\n' >"$TMP/probe"; chmod +x "$TMP/probe"
+expect "edition: a git url source counts" full "$(REPO_PROBE="$TMP/probe" bash "$SCRIPT" edition "$E")"
+printf '%s' '{"plugins":[{"name":"acme","source":"./plugins/startup"},{"name":"acme-product","source":"./plugins/product"}]}' >"$TMP/e2.json"
+expect "edition: product only → demo" demo "$(REPO_PROBE=true bash "$SCRIPT" edition "$TMP/e2.json")"
+printf '%s' '{"plugins":[{"name":"acme","source":"./plugins/startup"},{"name":"acme-dev","source":"./plugins/dev"}]}' >"$TMP/e3.json"
+expect "edition: a role plugin inside the marketplace → full" full "$(REPO_PROBE=false bash "$SCRIPT" edition "$TMP/e3.json")"
+
 [ "$FAILED" = 0 ] && echo "all role-plugins cases passed" || exit 1

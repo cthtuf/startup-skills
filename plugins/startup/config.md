@@ -19,7 +19,9 @@ plugin. Shell code finds them with `scripts/project-config.sh` of the role plugi
 there is taken from the plugin root (a fork's defaults, e.g. `access.conf`).
 1. `$STARTUP_CONFIG_DIR/<file>`, when the variable is set (a team that keeps the map in a repository).
 2. `.startup/<file>` in the project folder (the session's folder; hooks get it as `$CLAUDE_PROJECT_DIR`), then in each
-   parent folder, up to and including the home folder.
+   parent folder, up to and including the home folder. With the full version of the skills `.startup` is a link to
+   `.startup/` of the product's docs repository clone (`setup` § 3): the whole team reads one map, and the
+   SessionStart hook's `git pull` of the docs repository brings its changes.
 3. `<plugin root>/<file>` — the copy a fork of the plugin commits (the older way; still works).
 4. Nothing found:
    - `notion-itsm.md` → stop before any Notion read or write and say: «this folder is not linked to a Notion
@@ -39,7 +41,8 @@ A `notion-itsm.md` that still has `{{…}}` placeholders counts as not found.
   `/startup:setup` here again — it rescans the template». Never fall back to a search.
 - **Say which project.** Before the first write to Notion, name the project (`notion-itsm.md` § Scope
   `This product`) in one line, so the person sees where the records go.
-- **Only `setup` writes `.startup/`.** Other skills read it and never edit it.
+- **Only `setup` and `setup-workstation` write `.startup/`.** Other skills read it and never edit it. In a docs
+  repository every change of the map is a PR.
 - **No secrets.** `.startup/` holds IDs and links only; a team may commit it when the project folder is a
   repository.
 
