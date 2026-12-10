@@ -1,7 +1,7 @@
 ---
 name: setup
-description: Link this folder to a duplicate of the Startup with AI Dev Notion template — finds its databases from the Homepage link and saves the map to `.startup/`; with the full version of the skills the map lives in the product's docs repository (taken from it, or the repository is created from startup-docs), then offers to set up the workstation by roles. Once per project, in its folder; re-run to check or rescan. Activates on «настрой проект», «подключи шаблон», «новый проект», «сетап», «подключи Notion»; "setup", "link the notion template".
-argument-hint: [link to the Homepage of your duplicate of the template] [path to the access file — full version only]
+description: Link this folder to a duplicate of the Startup with AI Dev Notion template — takes the Homepage link of the duplicate (finds its databases and saves the map to `.startup/`) or the product's docs repository (owner/name or clone URL; takes the map from it); with the full version of the skills the map lives in the product's docs repository (taken from it, or the repository is created from startup-docs), then offers to set up the workstation by roles. Once per project, in its folder; re-run to check or rescan. Activates on «настрой проект», «подключи шаблон», «новый проект», «сетап», «подключи Notion»; "setup", "link the notion template".
+argument-hint: [Homepage link of your Notion duplicate, or the product's docs repository: owner/name or clone URL] [path to the access file — full version only]
 ---
 
 # Set up a project
@@ -29,6 +29,15 @@ installing a plugin.
   can install a role plugin beyond the product one (development, operations…), else `demo`. Codex: `full` when the
   person's `/plugins` lists such a plugin of `<market>`. Not to be confused with the **template edition** (§ 4.6) —
   which databases the Notion duplicate has.
+- **Arguments** — each one, in any order, is one of:
+  - **a Homepage link** — a Notion URL (`notion.so`, `notion.site`) or a bare 32-hex page ID → § 4.1 uses it;
+  - **a docs repository** — `owner/name`, `https://github.com/<owner>/<name>[.git]`, `git@…:<owner>/<name>.git` or
+    any other clone URL (Forgejo, GitLab: `https://<host>/<owner>/<name>[.git]`) → § 3 takes it as the answer to
+    its question (step 2); normalise a GitHub link to `owner/name`;
+  - **an access file** — a path to an existing file (`access-<product>-<login>.env`) → passed on to § 8.
+  Both a Homepage link and a docs repository → the docs repository wins (its map is the product's); say that the
+  link is not used. A docs repository with skills `demo` → say docs repositories need the full version and go on
+  with the Homepage link (ask it if not given). Something that is none of these → ask what it is.
 - Look the map up as `config.md` § Lookup says and note **where** it was found; `<project>/.startup` may be a link
   into a docs repository clone (§ 3) — then the map is that repository's.
 
@@ -36,7 +45,7 @@ installing a plugin.
 | Map found | Mode |
 |---|---|
 | `<project>/.startup` is a link into a docs repository clone | **Check** — § 7 |
-| `<project>/.startup/notion-itsm.md` (a folder of its own) | skills `demo` → **Check** — § 7; skills `full` → say the map is local only and offer to move it into the product's docs repository (§ 3; no rescan: the map is copied); «not now» → **Check** |
+| `<project>/.startup/notion-itsm.md` (a folder of its own) | skills `demo` → **Check** — § 7; skills `full` → say the map is local only and offer to move it into the product's docs repository (§ 3; no rescan: the map is copied; a docs repository given as an argument is the target — its own map wins, § 3.4); «not now» → **Check** |
 | `.startup/` of a parent folder | say which folder and project (`This product`); ask: work in that project (nothing to do, stop) or link this folder to another duplicate (§ 2) |
 | `$STARTUP_CONFIG_DIR` | say the map is the team's (the variable points to it); skills `full` → § 8; the person wants this folder linked to their own duplicate instead → § 2 |
 | the plugin root (a fork's map) | skills `demo` → say the map is the team's; the person wants this folder linked to their own duplicate instead → § 2. Skills `full` → **not this project's map**: a company fork's file is at most a default for folders not linked yet, and one install serves many products — say so in one line and go on as **New project** (§ 2, § 3) |
@@ -66,7 +75,8 @@ without `source`): `GITHUB_ORG` (where product docs repositories are created), `
 company docs, which product docs fork), `DOCS_REPOS` (space-separated `owner/name` or clone URLs of the products'
 docs repositories, offered in step 1). Upstream ships none.
 
-1. **Ask one question:** «Does the product already have a docs repository?» Options: each clone in `<workspace>`
+1. **A docs repository was given** as an argument (§ 0) → it is the answer: step 2 with it, no question. Else
+   **ask one question:** «Does the product already have a docs repository?» Options: each clone in `<workspace>`
    that has `.startup/notion-itsm.md` (`ls <workspace>/*/.startup/notion-itsm.md`, shown as `owner/name` of its
    `origin`) and each repository of `DOCS_REPOS` in `<base root>/company.conf` (below) not cloned yet;
    «yes — `owner/name`, or its clone URL when it is not on GitHub (Forgejo)»; «no — create it». Never pick one
@@ -180,8 +190,9 @@ The map goes to `<map dir>`: the docs repository clone's `.startup/` with skills
 5. Skills `full` → back to § 3.4 (link, commit), then § 8. Skills `demo` → done.
 
 ## 7. Check (the map is already here)
-**The map is a docs repository's** (`.startup` is a link into a clone) → `git pull --ff-only` in the clone, then
-step 2 only: the repository's owner keeps it. A Homepage link the person gives is not used to relink — say «the map
+**The map is a docs repository's** (`.startup` is a link into a clone) → a docs repository given as an argument
+that is not this clone's `origin` → ask: relink this folder to it (§ 3.2, the current link is replaced) or keep
+the current one. Then `git pull --ff-only` in the clone, then step 2 only: the repository's owner keeps it. A Homepage link the person gives is not used to relink — say «the map
 of <owner/name> points to <Homepage>; to change it, rescan here (§ 4–6) and the change goes to a PR (§ 3.5)», and
 do that only on «yes». Then § 8.
 
