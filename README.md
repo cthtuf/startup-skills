@@ -26,6 +26,8 @@ record in the right status.
 Setting up is two steps: install the plugins **once per machine**, then run **`setup` in each product's folder**.
 `setup` links the folder to the product's Notion and, with the full version, to its docs repository; every skill
 run in that folder then works with that product (`plugins/startup/config.md`). Another folder — another product.
+The base plugin's SessionStart hook says once per session where that product's config is (`project config: …`), so
+the skills do not look for it again.
 
 ### 1. Install the plugins (once)
 
@@ -81,14 +83,14 @@ rest.
 
 ```
 .claude-plugin/marketplace.json   the catalog of all five plugins
-plugins/startup/                  the base plugin: skills/, config.md, roles.md, handoff.md, hosts.md, scripts/,
+plugins/startup/                  the base plugin: skills/, config.md, roles.md, handoff.md, hosts.md, hooks/, scripts/,
                                   templates/notion-itsm.md.template (no bin/: claude.ai and Cowork refuse plugins
                                   that have one)
 templates/                        extensions.md.template, project-settings.json (for forks and teams)
 ```
 
 Shared conventions (`handoff.md` — the «What's next» ending of every skill, `hosts.md` — Claude Code vs Codex,
-`config.md` — where a skill finds the project's map)
+`config.md` — where a skill finds the project's map, `scripts/project-config.sh` — the same lookup in shell)
 are **copied** into every plugin: a plugin reads files only from its own root. This repository is their source;
 when you change one, copy it to the other repositories in the same change.
 
