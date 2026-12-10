@@ -55,10 +55,15 @@ marketplace repo (`cthtuf/startup-skills`, or your company's fork of it), `<mark
 
 1. Add the marketplace to the project: `claude plugin marketplace add <owner>/<market> --scope project`
 2. Install the base plugin: `claude plugin install <base>@<market> --scope project`
-3. Open a Claude Code session in the folder and type `/<base>:setup <Homepage link>` — it maps the full template
-   and goes on with `setup-workstation` (add the path to your access file if the owner gave you one). A fork that
-   commits its own `notion-itsm.md` can go straight to `/<base>:setup-workstation`. It asks your roles, installs the
-   role plugins at the project level (`roles.md` § Plugins), and sets up the rest step by step.
+3. Open a Claude Code session in the folder and type `/<base>:setup` (add the path to your access file if the owner
+   gave you one). With access to the role plugins it asks whether the product already has a docs repository:
+   - **yes** — it clones it next to the folder and takes the map of the Notion databases from its `.startup/`
+     (`<folder>/.startup` becomes a link to it): no Homepage link, no scan — whoever set the repository up did that;
+   - **no** — it asks the Homepage link of your duplicate of the full template, maps it, creates the docs repository
+     from [startup-docs](https://github.com/cthtuf/startup-docs) (or your company's docs fork) and commits the map
+     there, so everyone who joins the product later takes it from there.
+   Then it offers to set up your workstation: your roles → `setup-workstation` installs the role plugins at the
+   project level (`roles.md` § Plugins) and sets up the rest step by step; or «later».
 4. Open a new session (or `/reload-plugins`) to load the new plugins. Run `setup-workstation` again any time — it
    continues where it stopped.
 

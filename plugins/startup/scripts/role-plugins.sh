@@ -16,9 +16,14 @@
 #   role-plugins.sh root <market> [--host claude|codex]
 #       prints the root of an installed plugin of <market> that has bin/forge (preference: ops, dev,
 #       product-ops); Claude Code — this project's or user-scope installs; Codex — the plugin cache. Exit 3: none.
+#   role-plugins.sh edition <marketplace.json>
+#       prints `full` when this person can install at least one role plugin beyond *-product (its source is in
+#       the marketplace repo itself, or its repository answers with the person's credentials), else `demo`.
+#       The only subcommand that uses the network (`gh api`, else `git ls-remote`).
 #
 # Inputs (for tests): PLUGIN_LIST_JSON — a file with `claude plugin list --json` output (default: run it);
-# KNOWN_MARKETPLACES — default ~/.claude/plugins/known_marketplaces.json; CODEX_HOME — default ~/.codex.
+# KNOWN_MARKETPLACES — default ~/.claude/plugins/known_marketplaces.json; CODEX_HOME — default ~/.codex;
+# REPO_PROBE — a command run as `$REPO_PROBE <github owner/name | git url>`, exit 0 = reachable (default: gh / git).
 set -euo pipefail
 
 die() { echo "$1" >&2; exit "${2:-2}"; }
@@ -101,6 +106,27 @@ cmd_root() {
   die "no installed plugin of $market with bin/forge — install the role plugins first" 3
 }
 
+probe() {
+  if [ -n "${REPO_PROBE:-}" ]; then $REPO_PROBE "$1" >/dev/null 2>&1; return; fi
+  case "$1" in
+    *://*|git@*) GIT_TERMINAL_PROMPT=0 timeout 20 git ls-remote "$1" HEAD >/dev/null 2>&1 ;;
+    *) if command -v gh >/dev/null; then gh api "repos/$1" --silent >/dev/null 2>&1
+       else GIT_TERMINAL_PROMPT=0 timeout 20 git ls-remote "https://github.com/$1.git" HEAD >/dev/null 2>&1; fi ;;
+  esac
+}
+
+cmd_edition() {
+  local manifest="${1:?marketplace.json}" name src k
+  [ -f "$manifest" ] || die "no $manifest"
+  while IFS=$'\t' read -r name src; do
+    k=$(kind "$name")
+    case "$k" in dev|ops|product-ops) ;; *) continue ;; esac
+    case "$src" in ./*|../*) echo full; return 0 ;; esac
+    [ -n "$src" ] && probe "$src" && { echo full; return 0; }
+  done < <(jq -r '.plugins[] | [.name, (.source | if type == "string" then . else (.repo // .url // "") end)] | @tsv' "$manifest")
+  echo demo
+}
+
 sub="${1:-}"
 shift || true
 case "$sub" in
@@ -108,5 +134,6 @@ case "$sub" in
   manifest) cmd_manifest "$@" ;;
   plan) cmd_plan "$@" ;;
   root) cmd_root "$@" ;;
-  *) die "usage: role-plugins.sh market|manifest|plan|root … (see the header)" ;;
+  edition) cmd_edition "$@" ;;
+  *) die "usage: role-plugins.sh market|manifest|plan|root|edition … (see the header)" ;;
 esac

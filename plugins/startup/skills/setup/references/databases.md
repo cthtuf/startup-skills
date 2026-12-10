@@ -8,7 +8,7 @@ carry in a fork of the template. `Edition`: `demo` — in the public demo templa
 Compare the **database** title (not its data source's name) after normalising both sides: drop a leading emoji, a
 leading product prefix in square brackets (`[SP] Ideas` → `Ideas`), surrounding spaces and the case. Exact match on
 `Title in Notion` or `Also` only — never fuzzy. Linked views and untitled views («View of …») are never matched:
-`SKILL.md` § 3.3 resolves them to the database that owns the source. An original database that matches nothing is not
+`SKILL.md` § 4.3 resolves them to the database that owns the source. An original database that matches nothing is not
 the template's: list it under «not recognised» (unless § Known, not mapped lists it), do not map it.
 A row with no match in the Homepage tree → ask the person (one question for all of them, `hosts.md` § Questions):
 a link to the database, or «none» (the row stays out of the map = absent).

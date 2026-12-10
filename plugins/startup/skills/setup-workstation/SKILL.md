@@ -24,10 +24,13 @@ one step at a time. This skill lives in the base plugin, which every role instal
 - Product values — `notion-itsm.md` § Scope: product label, cluster, docs repo, platform docs repo, monitoring
   stacks, `forge host`. Find it by `config.md` (base plugin root) § Lookup: the project's `.startup/` written by
   `setup`, else a fork's copy — at `<role root>` (§ 2) once a role plugin is installed (the role plugins carry the
-  full § Scope), before that at `<base root>`. None found → run `setup` of this plugin first: it links the folder
-  to the Notion template and calls this skill for the full template. § Scope rows still `—` (`GitHub org`,
-  `docs repo` after `setup`) → ask the person for them in § 1 and write them into `.startup/notion-itsm.md`
-  (only there, never into a fork's file).
+  full § Scope), before that at `<base root>`. None found → run `setup` of this plugin first: it takes the map
+  from the product's docs repository (or creates both) and offers this skill. § Scope rows still `—` → ask the
+  person for them in § 1 and write them into `.startup/notion-itsm.md` (only there, never into a fork's file).
+- **Where a change of the map goes.** `<product dir>/.startup` is a link into the docs repository clone (`setup`
+  § 3) → every write below goes to a branch `setup/workstation-map-<YYYY-MM-DD>` of that clone, pushed, with a PR
+  (`gh pr create`; on Forgejo — the link `git push` printed); no `.bak`. A folder of its own → write in place, after
+  a `.bak`.
 - Product dir = the current folder. It must not be the workspace itself (the folder with the repo clones): if the
   current folder holds `*-docs`/`infra` clones, stop and say "run me from the product folder, e.g.
   `<workspace>/<Product>`". Workspace = `$<PREFIX>_WORKSPACE`, else the parent folder.
@@ -36,6 +39,7 @@ one step at a time. This skill lives in the base plugin, which every role instal
 
 ## 1. Ask once (one question, `hosts.md` § Questions)
 - roles (multi-select): `developer`, `qa`, `po`, `marketing`, `support`, `devops` — table in `roles.md` § Roles;
+  skip when `setup` § 8 passed them;
 - the access bundle: path to `access-<product>-<login>.env` from the owner, or "not yet";
 - for `developer`: UI work by mockups (Figma)?
 No bundle while a role needs one → finish everything else, then say exactly what to ask the owner for
@@ -60,8 +64,8 @@ marketplace, `want` or `other`, by `roles.md` § Plugins (roles add up; names ma
   `*-product` is there) → do § 3 without the Forgejo and `forge` parts, skip § 4, and say which plugin is missing.
 - Tell the person: the new plugins' skills (monitors, `dev-*`…) load in a new session or after `/reload-plugins`;
   running this skill again continues where it stopped.
-- **Complete the project's map** (only when it is `<product dir>/.startup/notion-itsm.md`, written by `setup`; a fork's
-  file is the fork's business). The role plugins' template `<role root>/templates/notion-itsm.md.template` has more
+- **Complete the project's map** (only when it is `<product dir>/.startup/notion-itsm.md` — a folder of its own or
+  the docs repository's, § 0; a fork's file is the fork's business). The role plugins' template `<role root>/templates/notion-itsm.md.template` has more
   than the base one. Merge it into the map:
   - **§ Scope** — take the template's section (its heading, prose and every key) in place of the map's; carry over
     the map's values (`This product`, `Content language`…) and keep its `Homepage` and `Template edition` rows right
@@ -76,7 +80,7 @@ marketplace, `want` or `other`, by `roles.md` § Plugins (roles add up; names ma
   `devops`); a value they do not know → `—` and «ask the owner». The product's `components.md` and the owner's
   `access.conf` go into `<product dir>/.startup/` too (the owner sends them with the access file; a missing one is
   named in the handoff).
-  Copy the map to `notion-itsm.md.bak` before writing.
+  The write goes where § 0 says (a PR in the docs repository).
 
 ## 3. Base (every role)
 1. GitHub (every repo not on Forgejo, `forge.md` at `<role root>`): `gh auth status` and `gh repo view <docs repo>` pass (a docs repo on
@@ -107,7 +111,8 @@ marketplace, `want` or `other`, by `roles.md` § Plugins (roles add up; names ma
    `humanizer-ru` installed `--scope project` and enabled; every other product's plugin and a user-scope plugin of
    the platform (the company-level fork) disabled here unless this product is the platform; the role plugins of § 2
    stay as § 2 left them. Codex: plugins are per user — nothing to write here (`hosts.md`).
-3. Clone into the workspace (not into the product dir): `<docs repo>`, and `<platform docs repo>` if different —
+3. Clone into the workspace (not into the product dir): `<docs repo>` (usually there already: `setup` § 3), and
+   `<platform docs repo>` if different —
    `git clone "$(bash <role root>/bin/forge clone-url <repo>)"` (GitHub or Forgejo, whichever has the repo);
    an existing clone → `git pull --ff-only`. `devops` also `infra` (the infra repo, `components.md` at `<role root>`).
    Clones of repos that moved to Forgejo: `bash <role root>/scripts/forge-remotes.sh <workspace>` lists clones whose
