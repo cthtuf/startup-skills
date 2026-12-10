@@ -6,9 +6,10 @@ never hard-code them, and find this file by `config.md` (plugin root). It is wri
   with the IDs of the person's duplicate of the Notion template; no fork, any number of projects per install;
 - **per fork** — a fork fills it by hand and commits it at the plugin root (`FORKING.md`).
 
-Skills named in «Used by» that are not part of `startup` / `startup-product` (dev-*, infra-*, security-*,
-support-*, product-test, product-monitor, marketing-monitor, access-bundle) come from the plugins `startup-product-ops`,
-`startup-dev` and `startup-ops`; without them those databases are simply filled by hand or left empty.
+Skills named in «Used by» that are not part of the base and product plugins (product-answer-questions, product-test,
+product-monitor, support-*, marketing-monitor, dev-*, infra-*, security-*, access-bundle) come from the product-ops,
+dev and ops plugins (`<base>-product-ops`, `<base>-dev`, `<base>-ops`; `config.md` § Plugin names); without them
+those databases are simply filled by hand or left empty.
 
 Workspace: {{product_title}} — Homepage {{homepage_url}}
 
@@ -110,9 +111,10 @@ writes stay as the table above says.
 | Template edition | `{{edition}}` — `demo` (product databases only) or `full` |
 | GitHub org | `{{github_org}}` |
 | docs repo | `{{docs_repo}}` |
+| platform docs repo (the company docs this product's docs fork; `—` if none) | `{{platform_docs_repo}}` |
 | Content language (Notion records, reports, chat) | `{{content_language}}` — e.g. `ru`: fill every record, report, comment and chat message in Russian; property and option names stay as in the schema |
 
-Forks with `startup-dev` / `startup-ops` add here observability, cluster and platform keys used by those plugins.
+With the dev and ops plugins, `setup-workstation` adds here the observability, cluster and platform keys they use.
 
 ## Link model (product knowledge)
 

@@ -45,8 +45,9 @@ A `notion-itsm.md` that still has `{{…}}` placeholders counts as not found.
   `This product`) in one line, so the person sees where the records go.
 - **Only `setup` and `setup-workstation` write `.startup/`.** Other skills read it and never edit it. In a docs
   repository every change of the map is a PR.
-- **No secrets.** `.startup/` holds IDs and links only; a team may commit it when the project folder is a
-  repository.
+- **No secrets.** `.startup/` holds IDs and links only. A folder of its own (skills `demo`) may be committed when
+  the project folder is a repository; a link into a docs repository clone (skills `full`) is not committed — the
+  map is versioned in the docs repository, and each person's `setup` makes the link.
 
 ## Plugin names
 These texts use the upstream names: the base plugin `startup` and the role plugins `startup-product`,

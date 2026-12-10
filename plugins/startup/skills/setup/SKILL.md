@@ -174,8 +174,8 @@ The map goes to `<map dir>`: the docs repository clone's `.startup/` with skills
    - each found row → `collection://<id>`; a row not found → **delete the row** (no row = absent for the skills);
    - reference pages → their URLs; a page not found → delete its row;
    - the `Workspace:` line and § Scope: `This product`, `Homepage`, `Template edition`, `Content language`;
-     `GitHub org` and `docs repo` — the values of § 3.5 with skills `full`; else delete both rows for template
-     `demo` and set them to `—` for template `full` (`setup-workstation` asks for them and adds the rest of the full
+     `GitHub org`, `docs repo` and `platform docs repo` — the values of § 3.5 with skills `full`; else delete the
+     three rows for template `demo` and set them to `—` for template `full` (`setup-workstation` asks for them and adds the rest of the full
      template's § Scope);
    - first line of the file: `<!-- Written by /<base>:setup on <YYYY-MM-DD> from <Homepage URL>. Re-run it to
      rescan; edits by hand are overwritten. -->`
