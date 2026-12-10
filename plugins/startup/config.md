@@ -1,7 +1,7 @@
 # Project config — where a skill finds `notion-itsm.md` and `extensions.md`
 
 One install of the plugins serves any number of projects. A project is a folder on the person's machine plus one
-duplicate of the «Startup with AI Dev» Notion template; the base plugin's `setup` (`/startup:setup`) links the
+duplicate of the «Startup with AI Dev» Notion template; the base plugin's `setup` (`/<base>:setup`, § Plugin names) links the
 two by writing the project's files into `<project folder>/.startup/`:
 
 | File | What | Required |
@@ -27,7 +27,7 @@ there is taken from the plugin root (a fork's defaults, e.g. `access.conf`).
    is linked to its docs repository (`setup` § 3); a fork that moved its maps there commits none.
 4. Nothing found:
    - `notion-itsm.md` → stop before any Notion read or write and say: «this folder is not linked to a Notion
-     workspace — run `/startup:setup` here (`$startup:setup` in Codex) with the link to your template's Homepage».
+     workspace — run `/<base>:setup` here (`$<base>:setup` in Codex) with the link to your template's Homepage».
      In a fork the base plugin may have another name: `setup` of the installed base plugin.
    - `extensions.md` → no recipes; the skill takes the generic path. `components.md`, `access.conf` → the skill or
      script that needs it says which file is missing and where it goes (`.startup/` of the project folder).
@@ -40,13 +40,22 @@ A `notion-itsm.md` that still has `{{…}}` placeholders counts as not found.
   project. A database without a row in the map is absent for the skills (`notion-itsm.md` § «Databases absent in
   this workspace»).
 - **A database in the map that does not open** (deleted, moved, no access) → stop, name it and say «run
-  `/startup:setup` here again — it rescans the template». Never fall back to a search.
+  `/<base>:setup` here again — it rescans the template». Never fall back to a search.
 - **Say which project.** Before the first write to Notion, name the project (`notion-itsm.md` § Scope
   `This product`) in one line, so the person sees where the records go.
 - **Only `setup` and `setup-workstation` write `.startup/`.** Other skills read it and never edit it. In a docs
   repository every change of the map is a PR.
 - **No secrets.** `.startup/` holds IDs and links only; a team may commit it when the project folder is a
   repository.
+
+## Plugin names
+These texts use the upstream names: the base plugin `startup` and the role plugins `startup-product`,
+`startup-product-ops`, `startup-dev`, `startup-ops`. A fork renames them (`name` in `plugin.json`: `acme`,
+`acme-dev`, …), and a command is `/<plugin name>:<skill>` (`$<plugin name>:<skill>` in Codex). `<base>` stands for
+the installed base plugin's name — the plugin that has `setup` (`startup` upstream, `acme` in a fork named `acme`), and
+`<base>-dev` and the like for its role plugins. Whenever you name a command or a plugin to the person, use the name
+installed in this session (the skill list shows it: `acme:setup` → `/acme:setup`), never the upstream one:
+`/startup:setup` does not exist in a fork. When the installed name is unknown, say «`setup` of the base plugin».
 
 ## Shared file
 This file is copied into every plugin of the set (a plugin reads files only from its own root). The source is

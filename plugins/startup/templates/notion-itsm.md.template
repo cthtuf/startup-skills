@@ -2,7 +2,7 @@
 
 Single place for the Notion database IDs that the skills read and write. Skills MUST take IDs from here,
 never hard-code them, and find this file by `config.md` (plugin root). It is written in one of two ways:
-- **per project** — `/startup:setup` renders it from this template into `<project folder>/.startup/notion-itsm.md`,
+- **per project** — `/<base>:setup` renders it from this template into `<project folder>/.startup/notion-itsm.md`,
   with the IDs of the person's duplicate of the Notion template; no fork, any number of projects per install;
 - **per fork** — a fork fills it by hand and commits it at the plugin root (`FORKING.md`).
 
