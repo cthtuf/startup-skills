@@ -23,62 +23,59 @@ record in the right status.
 
 ## Install
 
-### Founder: Notion only, any number of projects
+Setting up is two steps: install the plugins **once per machine**, then run **`setup` in each product's folder**.
+`setup` links the folder to the product's Notion and, with the full version, to its docs repository; every skill
+run in that folder then works with that product (`plugins/startup/config.md`). Another folder — another product.
 
-The public demo template and the public plugins (`startup`, `startup-product`); nothing to fork.
+### 1. Install the plugins (once)
 
-1. Once per machine — Claude Code:
-   ```bash
-   claude plugin marketplace add cthtuf/startup-skills
-   claude plugin install startup@startup-skills
-   ```
-   (user scope: every folder sees it). Connect Notion: `claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp`,
-   then `/mcp` → notion → authenticate. Codex — `plugins/startup/hosts.md`.
-2. Per project or hypothesis:
-   1. Duplicate the [«Startup with AI Dev» template](https://gifted-profit-a25.notion.site/Startup-with-AI-Dev-Demo-Homepage-f7da34ceee6082b39ff88121ab74eeb6)
-      into your Notion (Duplicate, top right).
-   2. Make a folder for the project, open a Claude Code session in it and type `/startup:setup <link to the
-      Homepage of your copy>`. It installs `startup-product` if needed, finds the databases of your copy, shows
-      them for confirmation and saves the map to `.startup/notion-itsm.md` in that folder.
-   3. Start with `/startup-product:product-start`.
-
-Every skill run in that folder works with that copy; another folder — another copy. Run `/startup:setup` again to
-check the link or to rescan after you changed the template (`plugins/startup/config.md`).
-
-### Team: full template, roles
-
-One product = one folder (e.g. `<workspace>/<Product>`); run everything in it. Below `<owner>/<market>` is the
-marketplace repo (`cthtuf/startup-skills`, or your company's fork of it), `<market>` — the `name` in its
-`.claude-plugin/marketplace.json` and `<base>` — its base plugin (`startup` here).
+Below `<owner>/<market>` is the marketplace repository (`cthtuf/startup-skills`, or your company's fork of it),
+`<market>` — the `name` in its `.claude-plugin/marketplace.json`, `<base>` — its base plugin (`startup` here; a fork
+renames it, and the commands follow: `/<base>:setup`).
 
 **Claude Code**
+```bash
+claude plugin marketplace add <owner>/<market>
+claude plugin install <base>@<market>
+claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp
+```
+User scope: every folder sees them. Then in a session `/mcp` → notion → authenticate. A team that pins the plugins
+per product adds `--scope project` to the first two commands in the product's folder instead, or commits the
+folder's `.claude/settings.json` (from `templates/project-settings.json`).
 
-1. Add the marketplace to the project: `claude plugin marketplace add <owner>/<market> --scope project`
-2. Install the base plugin: `claude plugin install <base>@<market> --scope project`
-3. Open a Claude Code session in the folder and type `/<base>:setup` (add the path to your access file if the owner
-   gave you one). With access to the role plugins it asks whether the product already has a docs repository:
-   - **yes** — it clones it next to the folder and takes the map of the Notion databases from its `.startup/`
-     (`<folder>/.startup` becomes a link to it): no Homepage link, no scan — whoever set the repository up did that;
-   - **no** — it asks the Homepage link of your duplicate of the full template, maps it, creates the docs repository
-     from [startup-docs](https://github.com/cthtuf/startup-docs) (or your company's docs fork) and commits the map
-     there, so everyone who joins the product later takes it from there.
-   Then it offers to set up your workstation: your roles → `setup-workstation` installs the role plugins at the
-   project level (`roles.md` § Plugins) and sets up the rest step by step; or «later».
-4. Open a new session (or `/reload-plugins`) to load the new plugins. Run `setup-workstation` again any time — it
-   continues where it stopped.
+**Codex** (`plugins/startup/hosts.md`): `codex plugin marketplace add <owner>/<market>`, then `/plugins` → install
+`<base>`; Notion: `codex mcp add notion --url https://mcp.notion.com/mcp`.
 
-**Codex** (`plugins/startup/hosts.md`: plugins are installed in the Codex UI, per user)
+### 2. Set up a product: `setup` in its folder
 
-1. Add the marketplace: `codex plugin marketplace add <owner>/<market>`
-2. In Codex, `/plugins` → install `<base>`.
-3. Open a chat in the product's folder and type `$<base>:setup <Homepage link>`. It names the plugins of your
-   roles; install them in `/plugins` the same way, say "done", and it goes on with the rest.
-4. Start a new chat to load them; a re-run continues where it stopped.
+Make a folder for the product (e.g. `<workspace>/<Product>`), open a session in it and run `setup` with **one** of
+two links:
+
+| You have | Run | What `setup` does |
+|---|---|---|
+| a new duplicate of the Notion template | `/<base>:setup <link to the Homepage of your copy>` | finds the databases of your copy, shows them for confirmation and saves the map to `.startup/`; with the full version it also creates the product's docs repository from [startup-docs](https://github.com/cthtuf/startup-docs) (or your company's docs fork) and keeps the map there |
+| a product someone already set up | `/<base>:setup <docs repository>` — `owner/name`, its GitHub link or clone URL (Forgejo, GitLab) | clones the docs repository next to the folder and links `.startup` to its map: no Homepage link, no scan — whoever set the repository up did that (full version only) |
+
+No link → `setup` asks: with the full version, first whether the product already has a docs repository (it offers
+the clones it finds next to the folder), else the Homepage link. Codex: `$<base>:setup <link>`.
+
+Then, with the full version, `setup` offers to set up your workstation: pick your roles and `setup-workstation`
+installs the plugins of those roles (`roles.md` § Plugins), access, docs and connectors, step by step; or «later»
+(`/<base>:setup-workstation` in the folder). Open a new session (or `/reload-plugins`) to load new plugins; a re-run
+of either skill continues where it stopped. Give `setup` the path to your access file too, if the owner sent you
+one: `/<base>:setup <link> <path to access-<product>-<login>.env>`.
+
+Run `/<base>:setup` again in the folder any time: it checks the link, and on a docs repository it pulls the map.
+
+**Founder with the free demo.** The public demo template and the public plugins (`startup`, `startup-product`):
+duplicate the [«Startup with AI Dev» template](https://gifted-profit-a25.notion.site/Startup-with-AI-Dev-Demo-Homepage-f7da34ceee6082b39ff88121ab74eeb6)
+into your Notion (Duplicate, top right), run `/startup:setup <link to the Homepage of your copy>` in a new folder —
+it installs `startup-product` if needed — and start with `/startup-product:product-start`. One folder per project
+or hypothesis, as many as you like.
 
 The private plugins (`startup-product-ops`, `startup-dev`, `startup-ops`) install only with access to their
-repositories; without it `setup-workstation` names what to ask for and installs the rest.
-For a team, commit the project's `.claude/settings.json` (from `templates/project-settings.json`): everyone who opens
-the folder gets the marketplace and the plugins it enables; commit `.startup/` too if the folder is a repository.
+repositories; without it `setup` works as the demo, and `setup-workstation` names what to ask for and installs the
+rest.
 
 ## Layout
 
