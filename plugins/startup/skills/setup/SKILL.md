@@ -38,7 +38,8 @@ installing a plugin.
 | `<project>/.startup` is a link into a docs repository clone | **Check** — § 7 |
 | `<project>/.startup/notion-itsm.md` (a folder of its own) | skills `demo` → **Check** — § 7; skills `full` → say the map is local only and offer to move it into the product's docs repository (§ 3; no rescan: the map is copied); «not now» → **Check** |
 | `.startup/` of a parent folder | say which folder and project (`This product`); ask: work in that project (nothing to do, stop) or link this folder to another duplicate (§ 2) |
-| `$STARTUP_CONFIG_DIR` or the plugin root (a fork's map) | say the map is the team's; skills `full` → § 8; the person wants this folder linked to their own duplicate instead → § 2 |
+| `$STARTUP_CONFIG_DIR` | say the map is the team's (the variable points to it); skills `full` → § 8; the person wants this folder linked to their own duplicate instead → § 2 |
+| the plugin root (a fork's map) | skills `demo` → say the map is the team's; the person wants this folder linked to their own duplicate instead → § 2. Skills `full` → **not this project's map**: a company fork's file is at most a default for folders not linked yet, and one install serves many products — say so in one line and go on as **New project** (§ 2, § 3) |
 | none | **New project** — § 2, then skills `full` → § 3, `demo` → § 4 |
 
 ## 2. Notion and the product plugin
@@ -60,10 +61,17 @@ repository (plans, requirements, the doc bot — `cthtuf/startup-docs`), and `<p
 Everyone who joins the product takes the map from there; the docs repository is set up by someone who has the
 context, so **when it has a map, never ask for a Homepage link and never rescan it**.
 
+`<base root>/company.conf` — optional, committed by a company's fork of the plugins (lines `KEY=value`, read
+without `source`): `GITHUB_ORG` (where product docs repositories are created), `DOCS_UPSTREAM` (`owner/name` of the
+company docs, which product docs fork), `DOCS_REPOS` (space-separated `owner/name` or clone URLs of the products'
+docs repositories, offered in step 1). Upstream ships none.
+
 1. **Ask one question:** «Does the product already have a docs repository?» Options: each clone in `<workspace>`
    that has `.startup/notion-itsm.md` (`ls <workspace>/*/.startup/notion-itsm.md`, shown as `owner/name` of its
-   `origin`); «yes — `owner/name`»; «no — create it».
-2. **It exists.** `gh repo view <owner/name>` passes (a repository on Forgejo — `git ls-remote` of its URL); no
+   `origin`) and each repository of `DOCS_REPOS` in `<base root>/company.conf` (below) not cloned yet;
+   «yes — `owner/name`, or its clone URL when it is not on GitHub (Forgejo)»; «no — create it». Never pick one
+   for the person by the folder's name.
+2. **It exists.** `gh repo view <owner/name>` passes (a clone URL — `GIT_TERMINAL_PROMPT=0 git ls-remote <url>`); no
    access → stop: «ask the owner for access to <owner/name> and run me again». Clone it into `<workspace>/<name>`
    (`git clone`); an existing clone → `git pull --ff-only` (its `origin` must be that repository; another one → ask).
    - **`.startup/notion-itsm.md` is there** (no `{{`) → link it (step 4) and check that every data source of it
@@ -74,11 +82,11 @@ context, so **when it has a map, never ask for a Homepage link and never rescan 
      map into `<workspace>/<name>/.startup/`, then step 4 and a PR (step 5).
 3. **It does not exist — create it from the docs template.** First § 4–5 (the Homepage link, the walk, the
    confirmation): the name needs `This product`. Then one question, with proposals:
-   - **upstream** — `platform docs repo` of the base plugin's own committed map (`<base root>/notion-itsm.md`, a
-     company's fork of the plugins: product docs fork the company docs, `FORKING.md` of startup-docs), when it is set
-     and not `—`; else `cthtuf/startup-docs`;
-   - **owner** — `GitHub org` of that committed map, else one of `gh api user/orgs --jq '.[].login'` or the person's
-     login (`gh api user --jq .login`);
+   - **upstream** — `DOCS_UPSTREAM` of `<base root>/company.conf` (a company's fork of the plugins names its docs
+     fork there: product docs fork the company docs, `FORKING.md` of startup-docs); else `platform docs repo` of a
+     map committed at `<base root>/notion-itsm.md` (older forks), when set and not `—`; else `cthtuf/startup-docs`;
+   - **owner** — `GITHUB_ORG` of `company.conf`, else `GitHub org` of that committed map, else one of
+     `gh api user/orgs --jq '.[].login'` or the person's login (`gh api user --jq .login`);
    - **name** — `<This product>-docs`; **private** (default) or public.
    On «yes»:
    - private — a fork of a public repository cannot be private, so (`FORKING.md` § 1, the second way):

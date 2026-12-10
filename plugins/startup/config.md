@@ -22,7 +22,9 @@ there is taken from the plugin root (a fork's defaults, e.g. `access.conf`).
    parent folder, up to and including the home folder. With the full version of the skills `.startup` is a link to
    `.startup/` of the product's docs repository clone (`setup` § 3): the whole team reads one map, and the
    SessionStart hook's `git pull` of the docs repository brings its changes.
-3. `<plugin root>/<file>` — the copy a fork of the plugin commits (the older way; still works).
+3. `<plugin root>/<file>` — the copy a fork of the plugin commits (the older way). With the full version of the
+   skills `setup` does not take it for the project's map: one install serves many products, so each product folder
+   is linked to its docs repository (`setup` § 3); a fork that moved its maps there commits none.
 4. Nothing found:
    - `notion-itsm.md` → stop before any Notion read or write and say: «this folder is not linked to a Notion
      workspace — run `/startup:setup` here (`$startup:setup` in Codex) with the link to your template's Homepage».
