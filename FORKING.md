@@ -4,7 +4,7 @@ Instructions for a person or an agent asked to fork this repository for a produc
 
 ## Create a fork
 
-> **No fork needed to use the skills.** Install the plugins once and run `/startup:setup` in a folder per project:
+> **No fork needed to use the skills.** Install the plugins once and run `/<base>:setup` in a folder per project:
 > it links the folder to any duplicate of the Notion template (`config.md`). Fork when the product needs its own
 > command prefix, its own skills (§ Recipes), the private plugins under its own organization, or its own pace of
 > upstream changes.
@@ -36,9 +36,9 @@ Common to every fork (do it in each one):
 3. `extensions.md` at the plugin root, from `templates/extensions.md.template`: the skills your product adds
    (§ Recipes) and its stack (§ Stack profile). Nothing to add → keep the empty table.
 4. `notion-itsm.md` at the plugin root, from `templates/notion-itsm.md.template` (in this repository:
-   `plugins/startup/templates/notion-itsm.md.template`; optional — without it each person runs `/startup:setup`,
+   `plugins/startup/templates/notion-itsm.md.template`; optional — without it each person runs `/<base>:setup`,
    which writes the same file into their project's `.startup/`): the data source ID of every
-   database, `{{homepage_url}}`, `{{edition}}` (`full` or `demo`), `{{page_url}}` of the reference pages, `{{content_language}}` (`ru` for a
+   database, `{{homepage_url}}`, `{{edition}}` (`full` or `demo`), `{{docs_repo}}` and `{{platform_docs_repo}}` (`—` if none), `{{page_url}}` of the reference pages, `{{content_language}}` (`ru` for a
    Russian-speaking team). One filled file is the same in every fork — copy it, don't fill it five times.
 5. `.claude-plugin/plugin.json` → `name` is the command prefix (`/startup-product:product-start`). Renaming it
    (`acme-product`) is allowed; then rename the entry in your `marketplace.json` too. Keep the suffix (`-product`,
@@ -53,7 +53,7 @@ Fork-owned in `startup-skills`: `extensions.md`, `.claude-plugin/marketplace.jso
 `plugins/startup/notion-itsm.md`, `plugins/startup/company.conf`, `templates/project-settings.json` (your marketplace repo).
 
 **A company serving several products** commits no `notion-itsm.md`: each product's map lives in `.startup/` of its
-docs repository and `/startup:setup` links the product folder to it. It commits `plugins/startup/company.conf`
+docs repository and `/<base>:setup` links the product folder to it. It commits `plugins/startup/company.conf`
 instead, so `setup` proposes the right place for a new product's docs repository:
 
 ```
