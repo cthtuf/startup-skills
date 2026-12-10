@@ -1,15 +1,16 @@
 # Notion ITSM workspace — database map
 
 Single place for the Notion database IDs that the skills read and write. Skills MUST take IDs from here,
-never hard-code them. **Fork-owned file** (see README § «Fork model»): upstream ships only
-`templates/fork/notion-itsm.md.template`; each fork commits its own filled copy at
-`plugins/<org>/notion-itsm.md`.
+never hard-code them, and find this file by `config.md` (plugin root). It is written in one of two ways:
+- **per project** — `/startup:setup` renders it from this template into `<project folder>/.startup/notion-itsm.md`,
+  with the IDs of the person's duplicate of the Notion template; no fork, any number of projects per install;
+- **per fork** — a fork fills it by hand and commits it at the plugin root (`FORKING.md`).
 
 Skills named in «Used by» that are not part of `startup` / `startup-product` (dev-*, infra-*, security-*,
 support-*, product-test, product-monitor, marketing-monitor, access-bundle) come from the plugins `startup-product-ops`,
 `startup-dev` and `startup-ops`; without them those databases are simply filled by hand or left empty.
 
-Workspace: {{product_title}} teamspace — {{notion_teamspace_url}}
+Workspace: {{product_title}} — Homepage {{homepage_url}}
 
 | Database | Data source | Used by |
 |---|---|---|
@@ -66,7 +67,7 @@ the table above is missing or has no ID **does not exist** for the skills:
   Ideas or a page of your own. List such items in the handoff under **«Not filed — needs a work tracker»**
   (one line each: kind — Bug / Work / QA case / Content —, what, link to the Idea or question it came from),
   so nothing the user said is lost.
-- **Docs repository** — `docs repo` in § Scope is empty or still `{{docs_repo}}` (the docs template is the private
+- **Docs repository** — `docs repo` in § Scope is empty, `—` or still the template placeholder (the docs template is the private
   `startup-docs` repository): Notion is the only copy of requirements and plans. Skip the requirements mirror PR and any write
   to `<docs repo>`, never create a repository for it; say once in the handoff that the git mirror of requirements
   and the plans gate need a docs repository.
@@ -105,8 +106,10 @@ writes stay as the table above says.
 | Key | Value |
 |---|---|
 | This product | `{{product}}` |
+| Homepage (the root of this project's Notion template) | {{homepage_url}} |
+| Template edition | `{{edition}}` — `demo` (product databases only) or `full` |
 | GitHub org | `{{github_org}}` |
-| docs repo (plans, requirements mirror; optional) | `{{docs_repo}}` |
+| docs repo | `{{docs_repo}}` |
 | Content language (Notion records, reports, chat) | `{{content_language}}` — e.g. `ru`: fill every record, report, comment and chat message in Russian; property and option names stay as in the schema |
 
 Forks with `startup-dev` / `startup-ops` add here observability, cluster and platform keys used by those plugins.

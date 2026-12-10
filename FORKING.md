@@ -4,6 +4,11 @@ Instructions for a person or an agent asked to fork this repository for a produc
 
 ## Create a fork
 
+> **No fork needed to use the skills.** Install the plugins once and run `/startup:setup` in a folder per project:
+> it links the folder to any duplicate of the Notion template (`config.md`). Fork when the product needs its own
+> command prefix, its own skills (§ Recipes), the private plugins under its own organization, or its own pace of
+> upstream changes.
+
 
 The Startup with AI Dev set is **five skills repositories and a docs repository**; a product forks every one it uses and keeps each fork in
 its own GitHub organization. Upstream holds only logic and templates — **no product names, domains or IDs**;
@@ -30,8 +35,10 @@ Common to every fork (do it in each one):
    otherwise edits in the product change the template).
 3. `extensions.md` at the plugin root, from `templates/extensions.md.template`: the skills your product adds
    (§ Recipes) and its stack (§ Stack profile). Nothing to add → keep the empty table.
-4. `notion-itsm.md` at the plugin root, from `templates/notion-itsm.md.template`: the data source ID of every
-   database, `{{notion_teamspace_url}}`, `{{page_url}}` of the reference pages, `{{content_language}}` (`ru` for a
+4. `notion-itsm.md` at the plugin root, from `templates/notion-itsm.md.template` (in this repository:
+   `plugins/startup/templates/notion-itsm.md.template`; optional — without it each person runs `/startup:setup`,
+   which writes the same file into their project's `.startup/`): the data source ID of every
+   database, `{{homepage_url}}`, `{{edition}}` (`full` or `demo`), `{{page_url}}` of the reference pages, `{{content_language}}` (`ru` for a
    Russian-speaking team). One filled file is the same in every fork — copy it, don't fill it five times.
 5. `.claude-plugin/plugin.json` → `name` is the command prefix (`/startup-product:product-start`). Renaming it
    (`acme-product`) is allowed; then rename the entry in your `marketplace.json` too. Keep the suffix (`-product`,
@@ -77,6 +84,6 @@ The agent doing the sync reads both versions of every conflicted file and merges
 
 Write in the sync PR body how each conflicted file was resolved.
 
-Check: `grep -rn "{{" notion-itsm.md extensions.md .claude-plugin` is empty, `claude plugin validate .` passes, `handoff.md` and
-`hosts.md` are identical across the product's forks. Open a PR into `main` and merge it; nothing to deploy —
+Check: `grep -rn "{{" notion-itsm.md extensions.md .claude-plugin` is empty, `claude plugin validate .` passes, `handoff.md`,
+`hosts.md` and `config.md` are identical across the product's forks. Open a PR into `main` and merge it; nothing to deploy —
 `autoUpdate` picks up the new `main` on the next session start.
