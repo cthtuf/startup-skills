@@ -1,0 +1,68 @@
+{
+  "name": "startup-skills",
+  "interface": {
+    "displayName": "Startup with AI Dev"
+  },
+  "plugins": [
+    {
+      "name": "startup",
+      "source": {
+        "source": "local",
+        "path": "./plugins/startup"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "startup-product",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cthtuf/startup-product.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "startup-product-ops",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cthtuf/startup-product-ops.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "startup-dev",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cthtuf/startup-dev.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "startup-ops",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cthtuf/startup-ops.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
