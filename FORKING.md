@@ -92,7 +92,8 @@ The agent doing the sync reads both versions of every conflicted file and merges
   `git checkout HEAD -- skills/<name>`, and from then on it is the fork's own skill;
 - a fix that is useful beyond this fork — propose it upstream as a PR too, so the next sync has less to merge.
 
-Write in the sync PR body how each conflicted file was resolved.
+Write in the sync PR body how each conflicted file was resolved. Follow the plugin's `handoff.md`
+§ Own the PR through review until the sync PR merges.
 
 Check: `grep -rn "{{" notion-itsm.md extensions.md .claude-plugin` is empty, `claude plugin validate .` passes, `handoff.md`,
 `hosts.md` and `config.md` are identical across the product's forks. Open a PR into `main` and merge it; nothing to deploy —

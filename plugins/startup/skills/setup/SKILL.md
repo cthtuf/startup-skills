@@ -211,6 +211,8 @@ offer only `po` and say that development, QA, support and operations need the fu
   not ask them again) and the access file path if the person gave one.
 - «Later» → in What's next: «when you need it: `/<base>:setup-workstation` in this folder».
 
+When this run publishes a map PR, follow `handoff.md` § Own the PR through review before the final handoff. If the forge only prints a creation link and opening the PR requires the owner, ask for the PR URL and resume monitoring as soon as it exists.
+
 ## Guardrails
 - Read-only in Notion. Never write into the template itself or into another project's `.startup/`.
 - Never guess an ID and never look a database up by name in the whole workspace.

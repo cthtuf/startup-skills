@@ -3,14 +3,36 @@
 Write this block in the user's language.
 
 Every `startup` / `startup-product` skill ends with a **"What's next"** block — a clear guide for the user
-(usually a product manager, not an engineer): what came out, what to send to whom and what to do
-next by hand. **Single source**; skills link here and do NOT duplicate the format — so the skills
+(usually a product manager, not an engineer): what came out, what to send to whom and what remains
+for a human. **Single source**; skills link here and do NOT duplicate the format — so the skills
 (and those of the other plugins) do not drift apart.
 
 The user may never have opened a developer terminal. A skill's work is not "done" until they have
 a list of links and a step-by-step plan of what to do with them. The technical output (which commands
 you ran, which files you edited) is already higher up in the dialogue; this block is about **the user's actions**, not
 about your work.
+
+## Own the PR through review
+
+A skill that opens or updates a PR owns it through its review and merge gate in the same session. Share the
+URL as a progress update and request the repository's usual reviewers when needed. Keep watching the PR
+state, required checks, mergeability, current-head reviews, inline threads and conversation comments.
+Use the repository's forge and existing wait policy, or poll every minute for up to 30 minutes without
+progress. Tell the user promptly if a decision is needed and keep monitoring any independent PRs.
+
+Use the installed dev plugin's `dev-respond-review` for each actionable round, in caller mode, then resume
+this loop. With only the base or a product plugin installed, use the same rules directly: read all review
+surfaces, apply in-scope changes, explain disagreements, and explicitly defer valid follow-ups. Ask the
+owner for scope or policy decisions. Validate the changes, push only real edits, reply once per actionable
+item, and resolve only what you fixed. Skip approvals, affirmations, resolved threads and your own replies.
+After a push, check the new head again. Unless the calling skill has its own limit, escalate after three
+corrective rounds or when feedback repeats without progress.
+
+Merge when authorized and the repository's required reviews and checks pass. Where a human must merge,
+ask them to do it and confirm the actual merge before continuing. Follow the calling skill's post-merge
+steps within the requested scope. An explicit open-only request ends at the PR. On timeout, loss of
+access, closure without merge, or an unresolved human decision, report the PR URL, head, remaining
+blocker and how to resume. Release and production approvals still follow the calling skill.
 
 ## When
 **Always** — as the last thing the skill outputs, there are no Guardrails notes after it, it is the very bottom of the answer.
@@ -60,7 +82,7 @@ Number the actions **in execution order**. On each step mark **who does it**:
 
 No "deploy later" without saying *how* and *who*. Example:
 1. `[you]` Send PR `<url>` to the developers for review.
-2. `[skill: dev-respond-review]` When they leave comments — run it with this link, it will process them.
+2. The calling skill watches the PR and processes review comments in this session.
 3. `[skill: dev-implement]` When the PR is **approved and merged** — run it, passing the link to the plan.
 
 ### 5. Needs a human (sign-off / operations)
@@ -95,7 +117,7 @@ Name **who** confirms it and **why** it is on a human (money/access/irreversibil
 >
 > **Next steps:**
 > 1. `[you]` Send both links to the developers for review.
-> 2. `[skill: dev-respond-review]` When comments appear in a PR — run it with the link to that PR.
+> 2. The calling skill handles any outstanding review comments.
 > 3. `[developer]` Approves and merges the PRs (you do not merge yourself).
 > 4. `[you]` After the merge say "deploy to prod" — I will roll it out.
 >

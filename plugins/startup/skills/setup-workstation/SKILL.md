@@ -168,6 +168,8 @@ with `/<plugin>:<monitor> setup` in this folder, `<plugin>` — the installed ro
 new session loads the plugins of § 2. Heartbeat credentials missing → the monitor installs without it and says what
 to ask for (`monitor-heartbeat.md`).
 
+When this run publishes a map PR, follow `handoff.md` § Own the PR through review before the final handoff. If the forge only prints a creation link and opening the PR requires the owner, ask for the PR URL and resume monitoring as soon as it exists.
+
 ## Guardrails
 - Values from the bundle never appear in the chat, Notion, a commit or a file inside the product dir.
 - Only this product: never touch another product's folder, plugin settings or MCP servers. Never uninstall a plugin.
