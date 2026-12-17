@@ -90,8 +90,7 @@ templates/                        extensions.md.template, project-settings.json 
 ```
 
 Shared conventions (`handoff.md` — the «What's next» ending of every skill, `hosts.md` — Claude Code vs Codex,
-`config.md` — where a skill finds the project's map, `scripts/project-config.sh` — the same lookup in shell,
-`secret-handling.md` — secret-safe inspection and incident registration)
+`config.md` — where a skill finds the project's map, `scripts/project-config.sh` — the same lookup in shell)
 are **copied** into every plugin: a plugin reads files only from its own root. This repository is their source;
 when you change one, copy it to the other repositories in the same change.
 

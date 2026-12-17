@@ -42,7 +42,7 @@ has "placeholders → none" "project config: none" "$(run "$TMP/tpl")"
 mkdir -p "$TMP/empty"
 out="$(run "$TMP/empty")"; rc=$?
 has "no map → none" "project config: none" "$out"
-has "no map → secret handling still announced" "Type = Security" "$out"
+has "secret incidents go to security-monitor" "security-monitor skill in leak mode" "$out"
 [ "$rc" = 0 ] && ok "exit 0" || fail "exit $rc"
 
 exit "$FAILED"

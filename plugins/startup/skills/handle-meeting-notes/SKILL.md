@@ -1,14 +1,10 @@
 ---
 name: handle-meeting-notes
 description: Process a meeting (Notion page or transcript) — extract decisions, tasks, questions and signals and file them into the right Notion databases after confirmation. Activates on «разбери встречу», «разложи митинг», «что решили на дейлике»; "handle meeting notes", "process the standup".
-argument-hint: "[meeting link | transcript file | --unprocessed] — no argument and no file: the latest unprocessed meetings"
+argument-hint: [meeting link | transcript file | --unprocessed] — no argument and no file: the latest unprocessed meetings
 ---
 
 # Handle meeting notes (meeting → records of every role)
-
-> **Secrets.** Keep secret values out of tool output and chat. A confirmed exposure requires an
-> **Incidents** record with `Type = Security` in the project's mapped Notion database. Follow
-> [Secret handling and exposure](../../secret-handling.md) before further work.
 
 > **Language.** Talk to the user in the user's language: questions, options, drafts, text written to Notion / PRs and the "What's next" block. Section and field names quoted in this file are canonical; render them in the user's language unless they are database properties or values.
 
