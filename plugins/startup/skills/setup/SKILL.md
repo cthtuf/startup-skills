@@ -1,10 +1,14 @@
 ---
 name: setup
 description: Link this folder to a duplicate of the Startup with AI Dev Notion template — takes the Homepage link of the duplicate (finds its databases and saves the map to `.startup/`) or the product's docs repository (owner/name or clone URL; takes the map from it); with the full version of the skills the map lives in the product's docs repository (taken from it, or the repository is created from startup-docs), then offers to set up the workstation by roles. Once per project, in its folder; re-run to check or rescan. Activates on «настрой проект», «подключи шаблон», «новый проект», «сетап», «подключи Notion»; "setup", "link the notion template".
-argument-hint: [Homepage link of your Notion duplicate, or the product's docs repository: owner/name or clone URL] [path to the access file — full version only]
+argument-hint: "[Homepage link of your Notion duplicate, or the product's docs repository: owner/name or clone URL] [path to the access file — full version only]"
 ---
 
 # Set up a project
+
+> **Secrets.** Keep secret values out of tool output and chat. A confirmed exposure requires an
+> **Incidents** record with `Type = Security` in the project's mapped Notion database. Follow
+> [Secret handling and exposure](../../secret-handling.md) before further work.
 
 > **Language.** Talk to the user in the user's language: questions, options, drafts and the "What's next" block. Section and field names quoted in this file are canonical; render them in the user's language unless they are database properties or values.
 

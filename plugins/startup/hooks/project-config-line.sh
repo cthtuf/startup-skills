@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # SessionStart hook: say once where this project's config is, so a skill does not look for it again
 # (config.md § Session line). The lookup is config.md § Lookup — scripts/project-config.sh.
-# Prints one line starting with `project config:`. Never fails a session (always exits 0).
+# Prints secret-handling guidance and one project config line. Always exits 0.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT_CONFIG_PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$HERE}"
+printf 'secret handling: Keep secret values out of tool output and chat. Inspect secret-bearing inputs locally and expose only safe metadata. For a confirmed exposure, stop the leaking operation, tell the user rotation or revocation is urgent, and create a sanitized Incidents record with Type = Security in the mapped project Notion. Follow %s/secret-handling.md.\n' "$HERE"
 # shellcheck source=../scripts/project-config.sh
 . "$HERE/scripts/project-config.sh" 2>/dev/null || exit 0
 

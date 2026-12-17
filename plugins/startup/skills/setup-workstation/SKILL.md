@@ -1,10 +1,15 @@
 ---
 name: setup-workstation
 description: Set up a person's workstation for THIS product by their roles (the full template; a new project starts with `setup`) — installs the role plugins, then applies the owner's access file, private registries, docs and connectors; run in the product folder. Activates on «настрой рабочее место», «настрой мне окружение», «у меня файл доступа»; "setup workstation".
-argument-hint: [path to the access file] — without an argument it asks
+argument-hint: "[path to the access file] — without an argument it asks"
 ---
 
 # Set up the workstation for this product
+
+> **Secrets.** Inspect secret-bearing inputs locally and emit only safe metadata. Use the examples in
+> [Secret handling](../../secret-handling.md#read-secret-bearing-inputs) for tfvars and other formats. A confirmed exposure requires an
+> **Incidents** record with `Type = Security` in the project's mapped Notion database. Follow
+> [Secret handling and exposure](../../secret-handling.md) before further work.
 
 > **Language.** Talk to the user in the user's language: questions, options, drafts, text written to Notion / PRs and the "What's next" block. Section and field names quoted in this file are canonical; render them in the user's language unless they are database properties or values.
 
