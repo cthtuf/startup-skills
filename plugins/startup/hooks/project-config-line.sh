@@ -5,6 +5,7 @@
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT_CONFIG_PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$HERE}"
+printf '%s\n' 'Secrets: emit only safe metadata. On exposure, stop and hand sanitized details to the installed security-monitor skill in leak mode to file a Security incident.'
 # shellcheck source=../scripts/project-config.sh
 . "$HERE/scripts/project-config.sh" 2>/dev/null || exit 0
 
