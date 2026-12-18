@@ -12,7 +12,7 @@
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Startup Skills",
-    "brandColor": "#095338",
+    "brandColor": "#1768C7",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   }
