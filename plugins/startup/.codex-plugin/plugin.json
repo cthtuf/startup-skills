@@ -1,6 +1,6 @@
 {
   "name": "startup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Startup with AI Dev — common skills for every role: workstation setup with the plugins of your roles, meeting notes into Notion; shared conventions.",
   "author": {
     "name": "Sergey Yarlov",
@@ -12,7 +12,7 @@
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Startup Skills",
-    "brandColor": "#095338",
+    "brandColor": "#1768C7",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   }
