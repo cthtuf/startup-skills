@@ -1,0 +1,52 @@
+name: Plugin CI
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ci-green:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: ${{ github.event_name == 'merge_group' && '0' || '2' }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 .github/scripts/test-plugin-version.py
+      - name: Check the plugin version increased
+        if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: python3 .github/scripts/check-plugin-version.py "$BASE_SHA" plugins/startup
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Load the marketplace and install the base plugin
+        run: |
+          codex_ci_dir="$(mktemp -d "$RUNNER_TEMP/codex-plugin.XXXXXX")"
+          trap 'rm -rf -- "$codex_ci_dir"' EXIT
+          npm install --prefix "$codex_ci_dir" @openai/codex@0.177.4
+          export PATH="$codex_ci_dir/node_modules/.bin:$PATH"
+          export CODEX_HOME="$codex_ci_dir/home"
+          mkdir -p "$CODEX_HOME"
+          codex plugin marketplace add "$GITHUB_WORKSPACE"
+
+          expected="$(jq -c '[.plugins[].name] | sort' .agents/plugins/marketplace.json)"
+          codex plugin list --marketplace startup-skills --available --json |
+            jq -e --argjson expected "$expected" '([.available[].name] | sort) == $expected'
+
+          installed="$(codex plugin add startup@startup-skills --json | jq -er '.installedPath')"
+          bash "$installed/scripts/tests/project-config-line_test.sh"

@@ -94,6 +94,10 @@ Shared conventions (`handoff.md` — the «What's next» ending of every skill, 
 are **copied** into every plugin: a plugin reads files only from its own root. This repository is their source;
 when you change one, copy it to the other repositories in the same change.
 
+## Plugin versions
+
+Each pull request must increase the base plugin version in both `plugins/startup/.claude-plugin/plugin.json` and `plugins/startup/.codex-plugin/plugin.json`. CI checks that the manifests agree, compares the version with the target branch, and smoke-tests installation of `startup` with Codex.
+
 ## Forking
 
 To fork this repository for your product or sync a fork with upstream — follow [FORKING.md](FORKING.md).
